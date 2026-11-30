@@ -21,7 +21,13 @@ INSERT INTO employee (emp_id, full_name, phone, hire_date, employee_type) VALUES
     (211, 'Sumon Mia', '+8801730000211', '2025-04-01', 'STATION_OPERATOR'),
     (212, 'Babul Hossain', '+8801730000212', '2025-04-03', 'STATION_OPERATOR'),
     (213, 'Mizanur Rahman', '+8801730000213', '2026-11-15', 'STATION_OPERATOR'),
-    (214, 'Delwar Hossain', '+8801730000214', '2026-11-16', 'STATION_OPERATOR');
+    (214, 'Delwar Hossain', '+8801730000214', '2026-11-16', 'STATION_OPERATOR'),
+    (216, 'Tanvir Ahmed', '+8801730000216', '2026-11-18', 'STATION_OPERATOR'),
+    (217, 'Rashed Khan', '+8801730000217', '2026-11-19', 'STATION_OPERATOR'),
+    (218, 'Ariful Haque', '+8801730000218', '2026-11-21', 'STATION_OPERATOR'),
+    (219, 'Sajjad Hossain', '+8801730000219', '2026-11-22', 'STATION_OPERATOR'),
+    (220, 'Mostafizur Rahman', '+8801730000220', '2026-11-24', 'STATION_OPERATOR'),
+    (221, 'Ashraful Islam', '+8801730000221', '2026-11-25', 'STATION_OPERATOR');
 
 INSERT INTO technician (emp_id, cert_level) VALUES
     (101, 3),
@@ -38,7 +44,10 @@ INSERT INTO station (station_id, name, road, area, city, latitude, longitude, op
     ('ST-UTR', 'Uttara Sector 7 Hub', 'Sonargaon Janapath 19', 'Uttara', 'Dhaka', 23.8682, 90.3991, '06:00:00', '23:00:00', '2024-09-15', 207),
     ('ST-MTJ', 'Motijheel Commercial Hub', 'Dilkusha C/A 54', 'Motijheel', 'Dhaka', 23.7286, 90.4178, '06:00:00', '22:30:00', '2025-01-12', 209),
     ('ST-GLS', 'Gulshan Circle 1 Hub', 'Bir Uttam Mir Shawkat Sarak 14', 'Gulshan', 'Dhaka', 23.7808, 90.4169, '06:00:00', '23:00:00', '2025-04-08', 211),
-    ('ST-NRG', 'Chashara Narayanganj Hub', 'Bangabandhu Road 88', 'Chashara', 'Narayanganj', 23.6238, 90.5, '06:00:00', '22:00:00', '2026-11-20', 213);
+    ('ST-NRG', 'Chashara Narayanganj Hub', 'Bangabandhu Road 88', 'Chashara', 'Narayanganj', 23.6238, 90.5, '06:00:00', '22:00:00', '2026-11-20', 213),
+    ('ST-GZP', 'Tongi Gazipur Hub', 'Dhaka-Mymensingh Hwy 15', 'Tongi', 'Gazipur', 23.8975, 90.4028, '06:00:00', '22:30:00', '2026-11-22', 216),
+    ('ST-CTG', 'Agrabad Chattogram Hub', 'Sk. Mujib Road 102', 'Agrabad', 'Chattogram', 22.3239, 91.8124, '06:00:00', '23:00:00', '2026-11-25', 218),
+    ('ST-RNG', 'Jahaj Company Rangpur Hub', 'Station Road 12', 'Jahaj Company More', 'Rangpur', 25.7439, 89.2752, '06:00:00', '22:00:00', '2026-11-26', 220);
 
 INSERT INTO station_operator (emp_id, shift, station_id) VALUES
     (201, 'MORNING', 'ST-JTB'),
@@ -55,7 +64,13 @@ INSERT INTO station_operator (emp_id, shift, station_id) VALUES
     (211, 'MORNING', 'ST-GLS'),
     (212, 'NIGHT', 'ST-GLS'),
     (213, 'MORNING', 'ST-NRG'),
-    (214, 'EVENING', 'ST-NRG');
+    (214, 'EVENING', 'ST-NRG'),
+    (216, 'MORNING', 'ST-GZP'),
+    (217, 'EVENING', 'ST-GZP'),
+    (218, 'MORNING', 'ST-CTG'),
+    (219, 'EVENING', 'ST-CTG'),
+    (220, 'MORNING', 'ST-RNG'),
+    (221, 'EVENING', 'ST-RNG');
 
 COMMIT;
 
@@ -70,7 +85,10 @@ INSERT INTO station_phone (station_id, phone_no) VALUES
     ('ST-UTR', '+8801811000004'),
     ('ST-MTJ', '+8801711000005'),
     ('ST-GLS', '+8801711000006'),
-    ('ST-NRG', '+8801711000007');
+    ('ST-NRG', '+8801711000007'),
+    ('ST-GZP', '+8801711000008'),
+    ('ST-CTG', '+8801711000009'),
+    ('ST-RNG', '+8801711000010');
 
 INSERT INTO cabinet (station_id, cabinet_no, install_date, slot_capacity) VALUES
     ('ST-JTB', 1, '2024-03-10', 6),
@@ -86,7 +104,10 @@ INSERT INTO cabinet (station_id, cabinet_no, install_date, slot_capacity) VALUES
     ('ST-GLS', 1, '2025-04-08', 6),
     ('ST-GLS', 2, '2025-04-08', 6),
     ('ST-NRG', 1, '2026-11-20', 6),
-    ('ST-NRG', 2, '2026-11-20', 6);
+    ('ST-NRG', 2, '2026-11-20', 6),
+    ('ST-GZP', 1, '2026-11-22', 6),
+    ('ST-CTG', 1, '2026-11-25', 6),
+    ('ST-RNG', 1, '2026-11-26', 6);
 
 INSERT INTO slot (station_id, cabinet_no, slot_no) VALUES
     ('ST-JTB', 1, 1),
@@ -172,7 +193,25 @@ INSERT INTO slot (station_id, cabinet_no, slot_no) VALUES
     ('ST-NRG', 2, 3),
     ('ST-NRG', 2, 4),
     ('ST-NRG', 2, 5),
-    ('ST-NRG', 2, 6);
+    ('ST-NRG', 2, 6),
+    ('ST-GZP', 1, 1),
+    ('ST-GZP', 1, 2),
+    ('ST-GZP', 1, 3),
+    ('ST-GZP', 1, 4),
+    ('ST-GZP', 1, 5),
+    ('ST-GZP', 1, 6),
+    ('ST-CTG', 1, 1),
+    ('ST-CTG', 1, 2),
+    ('ST-CTG', 1, 3),
+    ('ST-CTG', 1, 4),
+    ('ST-CTG', 1, 5),
+    ('ST-CTG', 1, 6),
+    ('ST-RNG', 1, 1),
+    ('ST-RNG', 1, 2),
+    ('ST-RNG', 1, 3),
+    ('ST-RNG', 1, 4),
+    ('ST-RNG', 1, 5),
+    ('ST-RNG', 1, 6);
 
 INSERT INTO battery_model (model_code, manufacturer, chemistry, nominal_voltage, rated_capacity_kwh) VALUES
     ('LFP-48A', 'CATL Power', 'LFP', 48.0, 2.4),
@@ -299,7 +338,13 @@ INSERT INTO battery (serial_no, model_code, manufacture_date, soh_pct, status, c
     ('BT00101', 'LFP-60B', '2024-08-04', 62.75, 'RETIRED', NULL, NULL, NULL),
     ('BT00102', 'LFP-48A', '2024-08-11', 63.7, 'RETIRED', NULL, NULL, NULL),
     ('BT00103', 'NMC-48X', '2024-08-18', 64.65, 'RETIRED', NULL, NULL, NULL),
-    ('BT00104', 'LFP-60B', '2024-08-25', 65.6, 'RETIRED', NULL, NULL, NULL);
+    ('BT00104', 'LFP-60B', '2024-08-25', 65.6, 'RETIRED', NULL, NULL, NULL),
+    ('BT00105', 'LFP-48A', '2025-09-01', 94.0, 'IN_SLOT', 'ST-GZP', 1, 1),
+    ('BT00106', 'NMC-48X', '2025-09-05', 95.5, 'IN_SLOT', 'ST-GZP', 1, 2),
+    ('BT00107', 'LFP-48A', '2025-09-10', 93.2, 'IN_SLOT', 'ST-CTG', 1, 1),
+    ('BT00108', 'LFP-60B', '2025-09-15', 96.0, 'IN_SLOT', 'ST-CTG', 1, 2),
+    ('BT00109', 'LFP-48A', '2025-10-01', 95.0, 'IN_SLOT', 'ST-RNG', 1, 1),
+    ('BT00110', 'NMC-48X', '2025-10-05', 94.5, 'IN_SLOT', 'ST-RNG', 1, 2);
 
 INSERT INTO telemetry_reading (battery_serial, reading_time, voltage, temp_c, soc_pct) VALUES
     ('BT00005', '2026-11-25T10:00:00+06:00', 49.5, 34.0, 40.0),
@@ -498,7 +543,9 @@ INSERT INTO vehicle (registration_no, make, model_year, vehicle_type) VALUES
     ('DM-EV-133', 'Yadea BD', 2024, 'E_MOTORBIKE'),
     ('DM-EV-134', 'TailG Motors', 2025, 'E_MOTORBIKE'),
     ('DM-EV-135', 'Runner Volt', 2026, 'E_MOTORBIKE'),
-    ('DM-EV-136', 'Revoo Dhaka', 2023, 'E_MOTORBIKE');
+    ('DM-EV-136', 'Revoo Dhaka', 2023, 'E_MOTORBIKE'),
+    ('RG-EV-101', 'Walton Takyon', 2025, 'E_RICKSHAW'),
+    ('RG-EV-102', 'Yadea BD', 2025, 'E_MOTORBIKE');
 
 INSERT INTO e_rickshaw (registration_no, passenger_capacity, route_permit_no) VALUES
     ('DM-EV-101', 6, 'RP-DHK-4001'),
@@ -520,7 +567,8 @@ INSERT INTO e_rickshaw (registration_no, passenger_capacity, route_permit_no) VA
     ('DM-EV-117', 6, 'RP-DHK-4017'),
     ('DM-EV-118', 4, 'RP-DHK-4018'),
     ('DM-EV-119', 6, 'RP-DHK-4019'),
-    ('DM-EV-120', 4, 'RP-DHK-4020');
+    ('DM-EV-120', 4, 'RP-DHK-4020'),
+    ('RG-EV-101', 6, 'RP-RNG-5001');
 
 INSERT INTO e_motorbike (registration_no, top_speed_kmh, is_delivery) VALUES
     ('DM-EV-121', 70, FALSE),
@@ -538,7 +586,8 @@ INSERT INTO e_motorbike (registration_no, top_speed_kmh, is_delivery) VALUES
     ('DM-EV-133', 70, FALSE),
     ('DM-EV-134', 75, TRUE),
     ('DM-EV-135', 80, FALSE),
-    ('DM-EV-136', 65, TRUE);
+    ('DM-EV-136', 65, TRUE),
+    ('RG-EV-102', 75, TRUE);
 
 INSERT INTO vehicle_battery_compatibility (registration_no, model_code) VALUES
     ('DM-EV-101', 'LFP-48A'),
@@ -618,7 +667,11 @@ INSERT INTO vehicle_battery_compatibility (registration_no, model_code) VALUES
     ('DM-EV-135', 'NMC-48X'),
     ('DM-EV-135', 'LFP-60B'),
     ('DM-EV-136', 'NMC-48X'),
-    ('DM-EV-136', 'LFP-60B');
+    ('DM-EV-136', 'LFP-60B'),
+    ('RG-EV-101', 'LFP-48A'),
+    ('RG-EV-101', 'NMC-48X'),
+    ('RG-EV-102', 'NMC-48X'),
+    ('RG-EV-102', 'LFP-60B');
 
 INSERT INTO driver (driver_id, first_name, last_name, dob, join_date, mobile_wallet_no, referred_by) VALUES
     (1001, 'Sabbir', 'Rahman', '1992-04-14', '2025-02-10', '01700001001', NULL),

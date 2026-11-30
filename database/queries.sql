@@ -1,5 +1,6 @@
 SET TIME ZONE 'Asia/Dhaka';
 
+-- A1: Every station in Dhaka, oldest first (6 rows)
 SELECT
     name,
     area,
@@ -8,6 +9,7 @@ FROM station
 WHERE city = 'Dhaka'
 ORDER BY opening_date ASC;
 
+-- A2: Batteries with SOH below 75%, worst first (32 rows)
 SELECT
     serial_no,
     model_code,
@@ -17,6 +19,7 @@ FROM battery
 WHERE soh_pct < 75
 ORDER BY soh_pct ASC, serial_no ASC;
 
+-- A3: Drivers starting with S or ending with a, joined >= 2025-01-01 (10 rows)
 SELECT
     driver_id,
     first_name || ' ' || last_name AS full_name,
@@ -26,6 +29,7 @@ WHERE (first_name LIKE 'S%' OR first_name LIKE '%a')
   AND join_date >= DATE '2025-01-01'
 ORDER BY join_date ASC, driver_id ASC;
 
+-- A4: Drivers younger than 30 on 2026-11-30 (7 rows)
 SELECT
     driver_id,
     first_name,
@@ -36,6 +40,7 @@ FROM driver
 WHERE EXTRACT(YEAR FROM AGE(DATE '2026-11-30', dob)) < 30
 ORDER BY dob DESC, driver_id ASC;
 
+-- A5: Open maintenance tickets, oldest first (7 rows)
 SELECT
     ticket_no,
     battery_serial,
@@ -47,6 +52,7 @@ FROM maintenance_ticket
 WHERE closed_date IS NULL
 ORDER BY opened_date ASC, ticket_no ASC;
 
+-- A6: Evening peak swaps on 2026-11-15 [17:00, 20:00) (14 rows)
 SELECT
     swap_id,
     swap_time,
@@ -60,6 +66,7 @@ WHERE swap_time >= TIMESTAMPTZ '2026-11-15 17:00:00+06'
   AND swap_time <  TIMESTAMPTZ '2026-11-15 20:00:00+06'
 ORDER BY swap_time ASC, swap_id ASC;
 
+-- A7: Distinct battery models issued at ST-JTB (3 rows)
 SELECT DISTINCT
     b.model_code
 FROM swap AS s
@@ -68,6 +75,7 @@ JOIN battery AS b
 WHERE s.station_id = 'ST-JTB'
 ORDER BY b.model_code ASC;
 
+-- A8: Top 10 swaps with highest returned charge % (10 rows)
 SELECT
     swap_id,
     swap_time,
@@ -79,6 +87,7 @@ FROM swap
 ORDER BY returned_charge_pct DESC, swap_id ASC
 LIMIT 10;
 
+-- B1: Batteries currently IN_SLOT ordered by station, cabinet, slot (66 rows)
 SELECT
     b.serial_no,
     bm.manufacturer,
@@ -95,6 +104,7 @@ JOIN station AS st
 WHERE b.status = 'IN_SLOT'
 ORDER BY st.name ASC, b.cur_cabinet_no ASC, b.cur_slot_no ASC;
 
+-- B2: Full driver roster with active vehicle and plan via LEFT JOIN (36 rows)
 SELECT
     d.driver_id,
     d.first_name || ' ' || d.last_name AS driver_name,
@@ -114,6 +124,7 @@ LEFT JOIN subscription_plan AS sp
     ON sub.plan_code = sp.plan_code
 ORDER BY d.driver_id ASC;
 
+-- B3: Referred driver and referrer pairs via self-join (14 rows)
 SELECT
     ref_d.driver_id AS referred_driver_id,
     ref_d.first_name || ' ' || ref_d.last_name AS referred_driver,
@@ -124,6 +135,7 @@ JOIN driver AS mgr_d
     ON ref_d.referred_by = mgr_d.driver_id
 ORDER BY ref_d.driver_id ASC;
 
+-- B4: Swaps where returned and issued battery models differ (top 20 of 1,280)
 SELECT
     s.swap_id,
     s.swap_time,
@@ -141,6 +153,7 @@ WHERE b_ret.model_code <> b_iss.model_code
 ORDER BY s.swap_id ASC
 LIMIT 20;
 
+-- B5(a): Anti-join for battery models with zero batteries (1 row: LTO-72Z)
 SELECT
     bm.model_code,
     bm.manufacturer,
@@ -150,6 +163,7 @@ LEFT JOIN battery AS b
     ON bm.model_code = b.model_code
 WHERE b.serial_no IS NULL;
 
+-- B5(b): Anti-join for technicians with zero tickets (1 row: 106)
 SELECT
     t.emp_id,
     e.full_name,
@@ -161,6 +175,7 @@ LEFT JOIN maintenance_ticket AS mt
     ON t.emp_id = mt.tech_emp_id
 WHERE mt.ticket_no IS NULL;
 
+-- B6: Stations with manager name, shift, and operator roster count (7 rows)
 SELECT
     st.station_id,
     st.name AS station_name,
@@ -177,6 +192,7 @@ JOIN station_operator AS roster
 GROUP BY st.station_id, st.name, mgr_emp.full_name, mgr_op.shift
 ORDER BY st.station_id ASC;
 
+-- C1: Swaps per station per month YYYY-MM (18 rows)
 SELECT
     st.station_id,
     st.name AS station_name,
@@ -188,6 +204,7 @@ JOIN station AS st
 GROUP BY st.station_id, st.name, TO_CHAR(sw.swap_time AT TIME ZONE 'Asia/Dhaka', 'YYYY-MM')
 ORDER BY swap_month ASC, total_swaps DESC, st.station_id ASC;
 
+-- C2: Swap count and returned charge stats by vehicle_type (2 rows)
 SELECT
     v.vehicle_type,
     COUNT(*) AS swap_count,
@@ -200,6 +217,7 @@ JOIN vehicle AS v
 GROUP BY v.vehicle_type
 ORDER BY v.vehicle_type ASC;
 
+-- C3: Drivers with > 50 swaps in October 2026 (8 rows)
 SELECT
     d.driver_id,
     d.first_name || ' ' || d.last_name AS driver_name,
@@ -213,6 +231,7 @@ GROUP BY d.driver_id, d.first_name, d.last_name
 HAVING COUNT(*) > 50
 ORDER BY oct_swaps DESC, d.driver_id ASC;
 
+-- C4: Successful revenue and % share by payment method (4 rows)
 SELECT
     method,
     COUNT(*) AS successful_tx_count,
@@ -224,6 +243,7 @@ WHERE status = 'SUCCESS'
 GROUP BY method
 ORDER BY total_revenue_bdt DESC;
 
+-- C5: November 2026 stations serving >= 22 distinct drivers (4 rows)
 SELECT
     st.station_id,
     st.name AS station_name,
@@ -239,6 +259,7 @@ GROUP BY st.station_id, st.name
 HAVING COUNT(DISTINCT sw.driver_id) >= 22
 ORDER BY distinct_drivers DESC, total_swaps DESC;
 
+-- C6: Thermal alerts for batteries with max temp > 50 C (3 rows)
 SELECT
     battery_serial,
     MAX(temp_c) AS max_temp_c,
@@ -248,6 +269,7 @@ GROUP BY battery_serial
 HAVING MAX(temp_c) > 50
 ORDER BY max_temp_c DESC, battery_serial ASC;
 
+-- C7: In-service battery models with avg SOH < 90% (3 rows)
 SELECT
     model_code,
     COUNT(*) AS in_service_count,
@@ -259,6 +281,7 @@ GROUP BY model_code
 HAVING AVG(soh_pct) < 90
 ORDER BY avg_soh_pct ASC;
 
+-- C8: Peak hours with > 300 swaps (5 rows)
 SELECT
     EXTRACT(HOUR FROM swap_time AT TIME ZONE 'Asia/Dhaka')::INTEGER AS hour_of_day,
     COUNT(*) AS total_swaps
@@ -267,6 +290,7 @@ GROUP BY EXTRACT(HOUR FROM swap_time AT TIME ZONE 'Asia/Dhaka')
 HAVING COUNT(*) > 300
 ORDER BY total_swaps DESC, hour_of_day ASC;
 
+-- C9: Monthly driver spend >= 5,000 BDT combining swap & sub payments (16 rows)
 SELECT
     COALESCE(sw.driver_id, sb.driver_id) AS driver_id,
     d.first_name || ' ' || d.last_name AS driver_name,
@@ -285,6 +309,7 @@ GROUP BY COALESCE(sw.driver_id, sb.driver_id), d.first_name, d.last_name,
 HAVING SUM(p.amount) >= 5000
 ORDER BY billing_month ASC, total_spend_bdt DESC, driver_id ASC;
 
+-- M1: Derived total cycle count per battery (top 15)
 SELECT
     b.serial_no,
     b.model_code,
@@ -297,6 +322,7 @@ GROUP BY b.serial_no, b.model_code, b.soh_pct
 ORDER BY derived_cycle_count DESC, b.serial_no ASC
 LIMIT 15;
 
+-- M2: Full swap history of battery VS-B-00917 (returned & issued roles)
 SELECT
     sw.swap_id,
     sw.swap_time,
@@ -315,6 +341,7 @@ WHERE sw.returned_battery_serial = 'VS-B-00917'
    OR sw.issued_battery_serial   = 'VS-B-00917'
 ORDER BY sw.swap_time DESC;
 
+-- M3: Referral leaderboard (most direct referrals)
 SELECT
     r.driver_id,
     r.first_name || ' ' || r.last_name AS referrer_name,
@@ -325,6 +352,7 @@ JOIN driver AS ref
 GROUP BY r.driver_id, r.first_name, r.last_name
 ORDER BY direct_referrals DESC, r.driver_id ASC;
 
+-- M4: Point-in-time vehicle & plan held by drivers on 2026-07-15
 SELECT
     d.driver_id,
     d.first_name || ' ' || d.last_name AS driver_name,
@@ -344,6 +372,7 @@ ORDER BY d.driver_id ASC;
 
 BEGIN;
 
+-- Example 1 (UPDATE): Close oldest open maintenance ticket
 UPDATE maintenance_ticket
 SET closed_date = DATE '2026-11-30',
     repair_cost = 950.00
@@ -351,10 +380,14 @@ WHERE ticket_no = (
     SELECT ticket_no FROM maintenance_ticket WHERE closed_date IS NULL ORDER BY ticket_no LIMIT 1
 );
 
+
+-- Example 2 (UPDATE): Upgrade BMS firmware on LFP-48A batteries
 UPDATE battery
 SET bms_firmware = 'v1.2.4'
 WHERE model_code = 'LFP-48A';
 
+
+-- Example 3 (Atomic Swap): Pick batteries, record swap, move slots, insert payment
 WITH target_issue AS (
     SELECT serial_no, cur_station_id, cur_cabinet_no, cur_slot_no
     FROM battery
@@ -413,6 +446,7 @@ INSERT INTO payment (amount, paid_at, method, status, swap_id, sub_id)
 SELECT 120.00, TIMESTAMPTZ '2026-11-30 09:45:30+06', 'BKASH', 'SUCCESS', ns.swap_id, NULL
 FROM new_swap ns, dock_returned_battery drb;
 
+-- Example 4 (DELETE): Insert and delete temporary driver phone number
 INSERT INTO driver_phone (driver_id, phone_no) VALUES (1035, '+8801600009999');
 DELETE FROM driver_phone WHERE driver_id = 1035 AND phone_no = '+8801600009999';
 
