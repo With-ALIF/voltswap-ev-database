@@ -1,0 +1,241 @@
+%% VoltSwap Dhaka — Complete Entity Relationship Diagram (Mermaid erDiagram)
+%% Matches database/schema.sql (23 Relations, 31 Relationships)
+%% Derived attributes omitted by design: DRIVER.age, BATTERY.total_cycle_count
+
+erDiagram
+    STATION ||--|{ STATION_PHONE : "has phone"
+    STATION ||--|{ CABINET : "houses (identifying)"
+    CABINET ||--|{ SLOT : "contains (identifying)"
+    STATION ||--|{ STATION_OPERATOR : "works at (RESTRICT)"
+    STATION ||--|| STATION_OPERATOR : "managed by (1:1 DEFERRABLE)"
+
+    EMPLOYEE ||..o| STATION_OPERATOR : "is-a (disjoint, total)"
+    EMPLOYEE ||..o| TECHNICIAN : "is-a (disjoint, total)"
+    TECHNICIAN ||--|{ TECH_CERTIFICATION : "certified for"
+    BATTERY_MODEL ||--o{ TECH_CERTIFICATION : "model certified"
+
+    BATTERY_MODEL ||--o{ BATTERY : "specifies"
+    SLOT |o..o| BATTERY : "holds (0..1 : 0..1)"
+    BATTERY ||--|{ TELEMETRY_READING : "emits (identifying)"
+    BATTERY ||--o{ MAINTENANCE_TICKET : "serviced by"
+    TECH_CERTIFICATION ||--o{ MAINTENANCE_TICKET : "assigned (certified)"
+
+    VEHICLE ||..o| E_RICKSHAW : "is-a (disjoint, total)"
+    VEHICLE ||..o| E_MOTORBIKE : "is-a (disjoint, total)"
+    VEHICLE ||--|{ VEHICLE_BATTERY_COMPATIBILITY : "compatible with"
+    BATTERY_MODEL ||--o{ VEHICLE_BATTERY_COMPATIBILITY : "fits vehicle"
+
+    DRIVER |o..o{ DRIVER : "referrer / referred"
+    DRIVER ||--|{ DRIVER_PHONE : "has phone"
+    DRIVER ||--o{ VEHICLE_ASSIGNMENT : "assigned to"
+    VEHICLE ||--o{ VEHICLE_ASSIGNMENT : "driven by"
+    DRIVER ||--o{ SUBSCRIPTION : "holds over time"
+    SUBSCRIPTION_PLAN ||--o{ SUBSCRIPTION : "subscribed via"
+
+    STATION ||--o{ SWAP : "occurs at"
+    SLOT ||--o{ SWAP : "issued from slot"
+    DRIVER ||--o{ SWAP : "performs"
+    VEHICLE ||--o{ SWAP : "swapped for"
+    BATTERY ||--o{ SWAP : "returned_battery (role)"
+    BATTERY ||--o{ SWAP : "issued_battery (role)"
+
+    SWAP |o..o| PAYMENT : "XOR settles swap"
+    SUBSCRIPTION |o..o{ PAYMENT : "XOR bills month"
+
+    STATION {
+        varchar station_id PK "VARCHAR(12)"
+        varchar name "VARCHAR(100) NOT NULL"
+        varchar road "VARCHAR(120) NOT NULL (address)"
+        varchar area "VARCHAR(80) NOT NULL (address)"
+        varchar city "VARCHAR(60) NOT NULL (address)"
+        numeric latitude "NUMERIC(9,6) [-90,90]"
+        numeric longitude "NUMERIC(9,6) [-180,180]"
+        time opening_time "NOT NULL"
+        time closing_time "NOT NULL"
+        date opening_date "NOT NULL"
+        int manager_emp_id FK,UK "1:1 -> STATION_OPERATOR (DEFERRABLE)"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+        timestamptz updated_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    STATION_PHONE {
+        varchar station_id PK,FK "-> STATION CASCADE"
+        varchar phone_no PK "VARCHAR(20)"
+    }
+
+    CABINET {
+        varchar station_id PK,FK "-> STATION CASCADE"
+        smallint cabinet_no PK "Partial key (> 0)"
+        date install_date "NOT NULL"
+        smallint slot_capacity "NOT NULL (> 0)"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    SLOT {
+        varchar station_id PK,FK "-> CABINET CASCADE"
+        smallint cabinet_no PK,FK "-> CABINET CASCADE"
+        smallint slot_no PK "Partial key (> 0)"
+    }
+
+    EMPLOYEE {
+        int emp_id PK "Unique employee ID"
+        varchar full_name "VARCHAR(100) NOT NULL"
+        varchar phone UK "VARCHAR(20) NOT NULL"
+        date hire_date "NOT NULL"
+        varchar employee_type UK "TECHNICIAN | STATION_OPERATOR"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    TECHNICIAN {
+        int emp_id PK,FK "-> EMPLOYEE CASCADE"
+        varchar employee_type FK "Fixed TECHNICIAN"
+        smallint cert_level "CHECK (1..3)"
+    }
+
+    STATION_OPERATOR {
+        int emp_id PK,FK "-> EMPLOYEE CASCADE"
+        varchar employee_type FK "Fixed STATION_OPERATOR"
+        varchar shift "MORNING | EVENING | NIGHT"
+        varchar station_id FK "-> STATION RESTRICT"
+    }
+
+    BATTERY_MODEL {
+        varchar model_code PK "VARCHAR(20)"
+        varchar manufacturer "VARCHAR(80) NOT NULL"
+        varchar chemistry "LFP | NMC | LTO"
+        numeric nominal_voltage "NUMERIC(5,2) > 0"
+        numeric rated_capacity_kwh "NUMERIC(5,2) > 0"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    BATTERY {
+        varchar serial_no PK "VARCHAR(20)"
+        varchar model_code FK,UK "UQ(serial_no, model_code)"
+        date manufacture_date "NOT NULL"
+        numeric soh_pct "NUMERIC(5,2) [0,100]"
+        varchar status "IN_SLOT | IN_VEHICLE | MAINTENANCE | RETIRED"
+        varchar cur_station_id FK,UK "Filled iff status = IN_SLOT"
+        smallint cur_cabinet_no FK,UK "Filled iff status = IN_SLOT"
+        smallint cur_slot_no FK,UK "Filled iff status = IN_SLOT"
+        varchar bms_firmware "VARCHAR(12) DEFAULT v1.0.0"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+        timestamptz updated_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    TELEMETRY_READING {
+        varchar battery_serial PK,FK "-> BATTERY CASCADE"
+        timestamptz reading_time PK "Partial key"
+        numeric voltage "NUMERIC(6,2) > 0"
+        numeric temp_c "NUMERIC(5,2) [-20,90]"
+        numeric soc_pct "NUMERIC(5,2) [0,100]"
+    }
+
+    TECH_CERTIFICATION {
+        int emp_id PK,FK "-> TECHNICIAN CASCADE"
+        varchar model_code PK,FK "-> BATTERY_MODEL RESTRICT"
+        date certified_date "DEFAULT CURRENT_DATE"
+    }
+
+    MAINTENANCE_TICKET {
+        int ticket_no PK "IDENTITY"
+        varchar battery_serial FK "-> BATTERY(serial_no, model_code)"
+        varchar model_code FK "Declarative cert enforcement"
+        int tech_emp_id FK "-> TECH_CERTIFICATION(emp_id, model_code)"
+        date opened_date "NOT NULL"
+        date closed_date "NULL while open; >= opened_date"
+        text fault_description "NOT NULL"
+        numeric repair_cost "NUMERIC(10,2) >= 0"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    VEHICLE {
+        varchar registration_no PK "VARCHAR(25)"
+        varchar make "VARCHAR(60) NOT NULL"
+        smallint model_year "CHECK [2000,2035]"
+        varchar vehicle_type UK "E_RICKSHAW | E_MOTORBIKE"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    E_RICKSHAW {
+        varchar registration_no PK,FK "-> VEHICLE CASCADE"
+        varchar vehicle_type FK "Fixed E_RICKSHAW"
+        smallint passenger_capacity "NOT NULL > 0"
+        varchar route_permit_no UK "VARCHAR(30) NOT NULL"
+    }
+
+    E_MOTORBIKE {
+        varchar registration_no PK,FK "-> VEHICLE CASCADE"
+        varchar vehicle_type FK "Fixed E_MOTORBIKE"
+        smallint top_speed_kmh "NOT NULL > 0"
+        boolean is_delivery "DEFAULT FALSE"
+    }
+
+    VEHICLE_BATTERY_COMPATIBILITY {
+        varchar registration_no PK,FK "-> VEHICLE CASCADE"
+        varchar model_code PK,FK "-> BATTERY_MODEL RESTRICT"
+    }
+
+    DRIVER {
+        int driver_id PK "Unique driver ID"
+        varchar first_name "VARCHAR(50) NOT NULL"
+        varchar last_name "VARCHAR(50) NOT NULL"
+        date dob "NOT NULL (age derived)"
+        date join_date "CHECK >= dob + 18 years"
+        varchar mobile_wallet_no UK "VARCHAR(20) NOT NULL"
+        int referred_by FK "Recursive -> DRIVER SET NULL"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+        timestamptz updated_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    DRIVER_PHONE {
+        int driver_id PK,FK "-> DRIVER CASCADE"
+        varchar phone_no PK "VARCHAR(20)"
+    }
+
+    VEHICLE_ASSIGNMENT {
+        bigint assignment_id PK "IDENTITY"
+        int driver_id FK,UK "UQ(driver_id, registration_no, start_date)"
+        varchar registration_no FK,UK "-> VEHICLE RESTRICT"
+        date start_date UK "NOT NULL"
+        date end_date "NULL while active; > start_date"
+    }
+
+    SUBSCRIPTION_PLAN {
+        varchar plan_code PK "PAYG | BASIC | PRO | FLEET"
+        varchar plan_name UK "VARCHAR(60) NOT NULL"
+        numeric monthly_fee "NUMERIC(10,2) >= 0"
+        int included_swaps "NULL = unlimited"
+        numeric extra_swap_fee "NUMERIC(10,2) >= 0"
+    }
+
+    SUBSCRIPTION {
+        bigint sub_id PK "IDENTITY"
+        int driver_id FK "Partial UQ WHERE end_date IS NULL"
+        varchar plan_code FK "-> SUBSCRIPTION_PLAN RESTRICT"
+        date start_date "NOT NULL"
+        date end_date "NULL while active; > start_date"
+        timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    SWAP {
+        bigint swap_id PK "IDENTITY"
+        timestamptz swap_time "DEFAULT CURRENT_TIMESTAMP"
+        varchar station_id FK "-> STATION RESTRICT"
+        int driver_id FK "-> DRIVER RESTRICT"
+        varchar registration_no FK "-> VEHICLE RESTRICT"
+        varchar returned_battery_serial FK "Role: returned_battery"
+        numeric returned_charge_pct "NUMERIC(5,2) [0,100]"
+        varchar issued_battery_serial FK "Role: issued_battery (<> returned)"
+        smallint issued_cabinet_no FK "-> SLOT(station_id, cabinet_no, slot_no)"
+        smallint issued_slot_no FK "-> SLOT(station_id, cabinet_no, slot_no)"
+    }
+
+    PAYMENT {
+        bigint payment_id PK "IDENTITY"
+        numeric amount "NUMERIC(10,2) > 0"
+        timestamptz paid_at "DEFAULT CURRENT_TIMESTAMP"
+        varchar method "BKASH | NAGAD | CARD | CASH"
+        varchar status "DEFAULT PENDING | SUCCESS | FAILED"
+        bigint swap_id FK,UK "Exclusive arc XOR sub_id"
+        bigint sub_id FK "Exclusive arc XOR swap_id"
+    }

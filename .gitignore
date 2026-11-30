@@ -1,0 +1,27 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if any tooling added later)
+node_modules/
+
+# Logs
+*.log
+
+# Temp / backup files
+*.tmp
+*.bak
+*.orig
+
+# PostgreSQL dumps
+*.dump
+*.sql.gz
+*.backup

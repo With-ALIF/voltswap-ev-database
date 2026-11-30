@@ -1,0 +1,1133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3400 1440" width="3400" height="1440" id="erd-svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <style>
+    .title { font: 700 22px "Segoe UI", Inter, system-ui, sans-serif; fill: #0f172a; }
+    .subtitle { font: 500 12.5px "Segoe UI", Inter, system-ui, sans-serif; fill: #475569; }
+    .tbl-name { font: 700 13px "Segoe UI", Inter, system-ui, sans-serif; fill: #ffffff; letter-spacing: 0.3px; }
+    .tbl-kind { font: 700 9.5px "Consolas", monospace; fill: #ffffff; opacity: 0.92; }
+    .col-name { font: 600 11.5px "Consolas", "Cascadia Code", monospace; fill: #0f172a; }
+    .col-pk { font: 700 11.5px "Consolas", "Cascadia Code", monospace; fill: #0f172a; text-decoration: underline; }
+    .col-type { font: 500 10.5px "Consolas", monospace; fill: #64748b; }
+    .badge-txt { font: 700 8.5px "Consolas", monospace; }
+    .rel-lbl { font: 600 10.5px "Segoe UI", Inter, system-ui, sans-serif; fill: #1e293b; }
+    .legend-txt { font: 500 11px "Segoe UI", Inter, system-ui, sans-serif; fill: #334155; }
+  </style>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <rect x="40" y="14" width="3320" height="32" rx="8" fill="#0f172a"/>
+  <text x="58" y="35" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">VoltSwap Dhaka — Complete PostgreSQL Entity Relationship Diagram (Crow's Foot Notation · 23 Relations)</text>
+  <text x="3340" y="35" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8">Derived attributes omitted (DRIVER.age, BATTERY.total_cycle_count) · Disjoint Total Specializations: VEHICLE, EMPLOYEE</text>
+  <g id="relationships-layer">
+    <g class="erd-rel" data-rel-id="rel_station_phone" data-from="station" data-to="station_phone">
+      <polyline points="300.0,508.0 300.0,545.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="307.0" y1="515.0" x2="293.0" y2="515.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="307.0" y1="524.0" x2="293.0" y2="524.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="300.0" y1="532.0" x2="293.0" y2="545.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="300.0" y1="532.0" x2="300.0" y2="545.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="300.0" y1="532.0" x2="307.0" y2="545.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="293.0" y1="529.0" x2="307.0" y2="529.0" stroke="#475569" stroke-width="1.8"/>
+      <rect x="232.0" y="516.5" width="136.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="300.0" y="530.0" text-anchor="middle" class="rel-lbl">has phone [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_station_cabinet" data-from="station" data-to="cabinet">
+      <polyline points="510.0,198.0 730.0,198.0" fill="none" stroke="#0284c7" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="517.0" y1="191.0" x2="517.0" y2="205.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="526.0" y1="191.0" x2="526.0" y2="205.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="717.0" y1="198.0" x2="730.0" y2="205.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="717.0" y1="198.0" x2="730.0" y2="198.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="717.0" y1="198.0" x2="730.0" y2="191.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="714.0" y1="205.0" x2="714.0" y2="191.0" stroke="#0284c7" stroke-width="1.8"/>
+      <rect x="519.0" y="176.0" width="202.0" height="20" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="620.0" y="189.5" text-anchor="middle" class="rel-lbl">houses (identifying) [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_cabinet_slot" data-from="cabinet" data-to="slot">
+      <polyline points="890.0,316.0 890.0,385.0" fill="none" stroke="#0284c7" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="897.0" y1="323.0" x2="883.0" y2="323.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="897.0" y1="332.0" x2="883.0" y2="332.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="890.0" y1="372.0" x2="883.0" y2="385.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="890.0" y1="372.0" x2="890.0" y2="385.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="890.0" y1="372.0" x2="897.0" y2="385.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="883.0" y1="369.0" x2="897.0" y2="369.0" stroke="#0284c7" stroke-width="1.8"/>
+      <rect x="857.0" y="340.5" width="214.0" height="20" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="964.0" y="354.0" text-anchor="middle" class="rel-lbl">contains (identifying) [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_station_works_at" data-from="station" data-to="station_operator">
+      <polyline points="180.0,222.0 72.0,222.0 72.0,840.0 180.0,840.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="173.0" y1="229.0" x2="173.0" y2="215.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="164.0" y1="229.0" x2="164.0" y2="215.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="167.0" y1="840.0" x2="180.0" y2="847.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="167.0" y1="840.0" x2="180.0" y2="840.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="167.0" y1="840.0" x2="180.0" y2="833.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="164.0" y1="847.0" x2="164.0" y2="833.0" stroke="#475569" stroke-width="1.8"/>
+      <rect x="7.0" y="500.0" width="130.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="72.0" y="513.5" text-anchor="middle" class="rel-lbl">works at [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_station_manages" data-from="station" data-to="station_operator">
+      <polyline points="180.0,438.0 116.0,438.0 116.0,768.0 180.0,768.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="173.0" y1="445.0" x2="173.0" y2="431.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="164.0" y1="445.0" x2="164.0" y2="431.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="173.0" y1="775.0" x2="173.0" y2="761.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="164.0" y1="775.0" x2="164.0" y2="761.0" stroke="#475569" stroke-width="1.8"/>
+      <rect x="15.0" y="666.0" width="160.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="95.0" y="679.5" text-anchor="middle" class="rel-lbl">managed by (1:1) [1 : 1]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_emp_operator" data-from="employee" data-to="station_operator">
+      <polyline points="345.0,935.0 345.0,862.0" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round"/>
+    <line x1="338.0" y1="928.0" x2="352.0" y2="928.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="338.0" y1="919.0" x2="352.0" y2="919.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="352.0" y1="869.0" x2="338.0" y2="869.0" stroke="#be185d" stroke-width="1.8"/>
+    <circle cx="345.0" cy="882.0" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+      <rect x="259.0" y="888.5" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+      <text x="345.0" y="902.0" text-anchor="middle" class="rel-lbl">is-a (d, total) [1 : 0..1]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_emp_technician" data-from="employee" data-to="technician">
+      <polyline points="345.0,1135.0 345.0,1220.0" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round"/>
+    <line x1="352.0" y1="1142.0" x2="338.0" y2="1142.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="352.0" y1="1151.0" x2="338.0" y2="1151.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="338.0" y1="1213.0" x2="352.0" y2="1213.0" stroke="#be185d" stroke-width="1.8"/>
+    <circle cx="345.0" cy="1200.0" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+      <rect x="259.0" y="1167.5" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+      <text x="345.0" y="1181.0" text-anchor="middle" class="rel-lbl">is-a (d, total) [1 : 0..1]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_tech_cert" data-from="technician" data-to="tech_certification">
+      <polyline points="510.0,1278.0 730.0,1248.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="516.0" y1="1270.1" x2="517.9" y2="1284.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="524.9" y1="1268.9" x2="526.8" y2="1282.8" stroke="#475569" stroke-width="1.8"/>
+    <line x1="717.1" y1="1249.8" x2="730.9" y2="1254.9" stroke="#475569" stroke-width="1.8"/>
+    <line x1="717.1" y1="1249.8" x2="730.0" y2="1248.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="717.1" y1="1249.8" x2="729.1" y2="1241.1" stroke="#475569" stroke-width="1.8"/>
+    <line x1="715.1" y1="1257.1" x2="713.2" y2="1243.2" stroke="#475569" stroke-width="1.8"/>
+      <rect x="540.0" y="1256.0" width="160.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="620.0" y="1269.5" text-anchor="middle" class="rel-lbl">certified for [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_model_cert" data-from="battery_model" data-to="tech_certification">
+      <polyline points="1270.0,883.0 1165.0,883.0 1165.0,1272.0 1050.0,1272.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1263.0" y1="890.0" x2="1263.0" y2="876.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1254.0" y1="890.0" x2="1254.0" y2="876.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1063.0" y1="1272.0" x2="1050.0" y2="1265.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1063.0" y1="1272.0" x2="1050.0" y2="1272.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1063.0" y1="1272.0" x2="1050.0" y2="1279.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1070.0" cy="1272.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1079.0" y="1105.0" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1165.0" y="1118.5" text-anchor="middle" class="rel-lbl">model certified [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_cert_ticket" data-from="tech_certification" data-to="maintenance_ticket">
+      <polyline points="890.0,1190.0 890.0,1047.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="883.0" y1="1183.0" x2="897.0" y2="1183.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="883.0" y1="1174.0" x2="897.0" y2="1174.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="890.0" y1="1060.0" x2="897.0" y2="1047.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="890.0" y1="1060.0" x2="890.0" y2="1047.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="890.0" y1="1060.0" x2="883.0" y2="1047.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="890.0" cy="1067.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="789.0" y="1108.5" width="202.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="890.0" y="1122.0" text-anchor="middle" class="rel-lbl">assigned (certified) [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_battery_ticket" data-from="battery" data-to="maintenance_ticket">
+      <polyline points="1270.0,447.0 1165.0,447.0 1165.0,857.0 1060.0,857.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1263.0" y1="454.0" x2="1263.0" y2="440.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1254.0" y1="454.0" x2="1254.0" y2="440.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1073.0" y1="857.0" x2="1060.0" y2="850.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1073.0" y1="857.0" x2="1060.0" y2="857.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1073.0" y1="857.0" x2="1060.0" y2="864.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1080.0" cy="857.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1091.0" y="670.0" width="148.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1165.0" y="683.5" text-anchor="middle" class="rel-lbl">serviced by [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_slot_battery" data-from="slot" data-to="battery">
+      <polyline points="1050.0,491.0 1160.0,491.0 1160.0,581.0 1270.0,581.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1057.0" y1="484.0" x2="1057.0" y2="498.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1070.0" cy="491.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1263.0" y1="588.0" x2="1263.0" y2="574.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1250.0" cy="581.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1095.0" y="450.0" width="130.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1160.0" y="463.5" text-anchor="middle" class="rel-lbl">holds [0..1 : 0..1]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_model_battery" data-from="battery_model" data-to="battery">
+      <polyline points="1452.5,815.0 1452.5,675.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1445.5" y1="808.0" x2="1459.5" y2="808.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1445.5" y1="799.0" x2="1459.5" y2="799.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1452.5" y1="688.0" x2="1459.5" y2="675.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1452.5" y1="688.0" x2="1452.5" y2="675.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1452.5" y1="688.0" x2="1445.5" y2="675.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1452.5" cy="695.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1384.5" y="735.0" width="136.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1452.5" y="748.5" text-anchor="middle" class="rel-lbl">specifies [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_battery_telemetry" data-from="battery" data-to="telemetry_reading">
+      <polyline points="1635.0,485.0 1725.0,485.0 1725.0,1208.0 1635.0,1208.0" fill="none" stroke="#0284c7" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1642.0" y1="478.0" x2="1642.0" y2="492.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="1651.0" y1="478.0" x2="1651.0" y2="492.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="1648.0" y1="1208.0" x2="1635.0" y2="1201.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="1648.0" y1="1208.0" x2="1635.0" y2="1208.0" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="1648.0" y1="1208.0" x2="1635.0" y2="1215.0" stroke="#0284c7" stroke-width="1.8"/>
+    <circle cx="1655.0" cy="1208.0" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+      <rect x="1627.0" y="1075.0" width="196.0" height="20" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="1725.0" y="1088.5" text-anchor="middle" class="rel-lbl">emits (identifying) [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_station_swap" data-from="station" data-to="swap">
+      <polyline points="345.0,140.0 345.0,58.0 2000.0,58.0 2000.0,140.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="338.0" y1="133.0" x2="352.0" y2="133.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="338.0" y1="124.0" x2="352.0" y2="124.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2000.0" y1="127.0" x2="1993.0" y2="140.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2000.0" y1="127.0" x2="2000.0" y2="140.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2000.0" y1="127.0" x2="2007.0" y2="140.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2000.0" cy="120.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1132.0" y="48.0" width="136.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1200.0" y="61.5" text-anchor="middle" class="rel-lbl">occurs at [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_slot_swap" data-from="slot" data-to="swap">
+      <polyline points="1050.0,467.0 1135.0,467.0 1135.0,92.0 1950.0,92.0 1950.0,140.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1057.0" y1="460.0" x2="1057.0" y2="474.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1066.0" y1="460.0" x2="1066.0" y2="474.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1950.0" y1="127.0" x2="1943.0" y2="140.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1950.0" y1="127.0" x2="1950.0" y2="140.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1950.0" y1="127.0" x2="1957.0" y2="140.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1950.0" cy="120.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1371.0" y="82.0" width="178.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1460.0" y="95.5" text-anchor="middle" class="rel-lbl">issued from slot [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_swap_returned_bat" data-from="battery" data-to="swap">
+      <polyline points="1635.0,413.0 1748.0,413.0 1748.0,318.0 1860.0,318.0" fill="none" stroke="#059669" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1642.0" y1="406.0" x2="1642.0" y2="420.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1651.0" y1="406.0" x2="1651.0" y2="420.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1847.0" y1="318.0" x2="1860.0" y2="325.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1847.0" y1="318.0" x2="1860.0" y2="318.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1847.0" y1="318.0" x2="1860.0" y2="311.0" stroke="#059669" stroke-width="1.8"/>
+    <circle cx="1840.0" cy="318.0" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <rect x="1659.0" y="280.0" width="178.0" height="20" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+      <text x="1748.0" y="293.5" text-anchor="middle" class="rel-lbl">returned_battery [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_swap_issued_bat" data-from="battery" data-to="swap">
+      <polyline points="1635.0,429.0 1748.0,429.0 1748.0,366.0 1860.0,366.0" fill="none" stroke="#059669" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1642.0" y1="422.0" x2="1642.0" y2="436.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1651.0" y1="422.0" x2="1651.0" y2="436.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1847.0" y1="366.0" x2="1860.0" y2="373.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1847.0" y1="366.0" x2="1860.0" y2="366.0" stroke="#059669" stroke-width="1.8"/>
+    <line x1="1847.0" y1="366.0" x2="1860.0" y2="359.0" stroke="#059669" stroke-width="1.8"/>
+    <circle cx="1840.0" cy="366.0" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <rect x="1665.0" y="382.0" width="166.0" height="20" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+      <text x="1748.0" y="395.5" text-anchor="middle" class="rel-lbl">issued_battery [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_driver_swap" data-from="driver" data-to="swap">
+      <polyline points="2460.0,198.0 2230.0,270.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2455.4" y1="206.8" x2="2451.2" y2="193.4" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2446.8" y1="209.5" x2="2442.6" y2="196.1" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2242.4" y1="266.1" x2="2227.9" y2="263.3" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2242.4" y1="266.1" x2="2230.0" y2="270.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2242.4" y1="266.1" x2="2232.1" y2="276.7" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2249.1" cy="264.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2280.0" y="202.0" width="130.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2345.0" y="215.5" text-anchor="middle" class="rel-lbl">performs [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_vehicle_swap" data-from="vehicle" data-to="swap">
+      <polyline points="2460.0,933.0 2345.0,933.0 2345.0,294.0 2230.0,294.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2453.0" y1="940.0" x2="2453.0" y2="926.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2444.0" y1="940.0" x2="2444.0" y2="926.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="294.0" x2="2230.0" y2="287.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="294.0" x2="2230.0" y2="294.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="294.0" x2="2230.0" y2="301.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2250.0" cy="294.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2271.0" y="430.0" width="148.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2345.0" y="443.5" text-anchor="middle" class="rel-lbl">swapped for [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_swap_payment" data-from="swap" data-to="payment">
+      <polyline points="2045.0,436.0 2045.0,510.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7,4" stroke-linejoin="round"/>
+    <line x1="2052.0" y1="443.0" x2="2038.0" y2="443.0" stroke="#7c3aed" stroke-width="1.8"/>
+    <circle cx="2045.0" cy="456.0" r="4.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <line x1="2038.0" y1="503.0" x2="2052.0" y2="503.0" stroke="#7c3aed" stroke-width="1.8"/>
+    <circle cx="2045.0" cy="490.0" r="4.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+      <rect x="1947.0" y="463.0" width="196.0" height="20" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="2045.0" y="476.5" text-anchor="middle" class="rel-lbl">XOR settles swap [0..1 : 0..1]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_sub_payment" data-from="subscription" data-to="payment">
+      <polyline points="2460.0,543.0 2345.0,543.0 2345.0,712.0 2230.0,712.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7,4" stroke-linejoin="round"/>
+    <line x1="2453.0" y1="550.0" x2="2453.0" y2="536.0" stroke="#7c3aed" stroke-width="1.8"/>
+    <circle cx="2440.0" cy="543.0" r="4.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <line x1="2243.0" y1="712.0" x2="2230.0" y2="705.0" stroke="#7c3aed" stroke-width="1.8"/>
+    <line x1="2243.0" y1="712.0" x2="2230.0" y2="712.0" stroke="#7c3aed" stroke-width="1.8"/>
+    <line x1="2243.0" y1="712.0" x2="2230.0" y2="719.0" stroke="#7c3aed" stroke-width="1.8"/>
+    <circle cx="2250.0" cy="712.0" r="4.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+      <rect x="2250.0" y="612.0" width="190.0" height="20" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="2345.0" y="625.5" text-anchor="middle" class="rel-lbl">XOR bills month [0..1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_driver_referral" data-from="driver" data-to="driver">
+      <polyline points="2600.0,140.0 2600.0,88.0 2725.0,88.0 2725.0,140.0" fill="none" stroke="#4f46e5" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2593.0" y1="133.0" x2="2607.0" y2="133.0" stroke="#4f46e5" stroke-width="1.8"/>
+    <circle cx="2600.0" cy="120.0" r="4.5" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+    <line x1="2725.0" y1="127.0" x2="2718.0" y2="140.0" stroke="#4f46e5" stroke-width="1.8"/>
+    <line x1="2725.0" y1="127.0" x2="2725.0" y2="140.0" stroke="#4f46e5" stroke-width="1.8"/>
+    <line x1="2725.0" y1="127.0" x2="2732.0" y2="140.0" stroke="#4f46e5" stroke-width="1.8"/>
+    <circle cx="2725.0" cy="120.0" r="4.5" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+      <rect x="2519.0" y="64.0" width="286.0" height="20" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="2662.0" y="77.5" text-anchor="middle" class="rel-lbl">referrer / referred (recursive) [0..1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_driver_phone" data-from="driver" data-to="driver_phone">
+      <polyline points="2800.0,198.0 3020.0,198.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2807.0" y1="191.0" x2="2807.0" y2="205.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2816.0" y1="191.0" x2="2816.0" y2="205.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="3007.0" y1="198.0" x2="3020.0" y2="205.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="3007.0" y1="198.0" x2="3020.0" y2="198.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="3007.0" y1="198.0" x2="3020.0" y2="191.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="3004.0" y1="205.0" x2="3004.0" y2="191.0" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2842.0" y="176.0" width="136.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2910.0" y="189.5" text-anchor="middle" class="rel-lbl">has phone [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_driver_sub" data-from="driver" data-to="subscription">
+      <polyline points="2630.0,412.0 2630.0,485.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2637.0" y1="419.0" x2="2623.0" y2="419.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2637.0" y1="428.0" x2="2623.0" y2="428.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2630.0" y1="472.0" x2="2623.0" y2="485.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2630.0" y1="472.0" x2="2630.0" y2="485.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2630.0" y1="472.0" x2="2637.0" y2="485.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2630.0" cy="465.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2596.0" y="438.5" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2682.0" y="452.0" text-anchor="middle" class="rel-lbl">holds over time [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_plan_sub" data-from="subscription_plan" data-to="subscription">
+      <polyline points="3020.0,543.0 2800.0,591.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="3014.7" y1="551.3" x2="3011.7" y2="537.7" stroke="#475569" stroke-width="1.8"/>
+    <line x1="3005.9" y1="553.2" x2="3002.9" y2="539.6" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2812.7" y1="588.2" x2="2798.5" y2="584.2" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2812.7" y1="588.2" x2="2800.0" y2="591.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2812.7" y1="588.2" x2="2801.5" y2="597.8" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2819.5" cy="586.7" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2827.0" y="521.0" width="166.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2910.0" y="534.5" text-anchor="middle" class="rel-lbl">subscribed via [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_driver_assign" data-from="driver" data-to="vehicle_assignment">
+      <polyline points="2800.0,246.0 2910.0,246.0 2910.0,1210.0 2230.0,1210.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2807.0" y1="239.0" x2="2807.0" y2="253.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2816.0" y1="239.0" x2="2816.0" y2="253.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="1210.0" x2="2230.0" y2="1203.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="1210.0" x2="2230.0" y2="1210.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="1210.0" x2="2230.0" y2="1217.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2250.0" cy="1210.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2836.0" y="725.0" width="148.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2910.0" y="738.5" text-anchor="middle" class="rel-lbl">assigned to [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_vehicle_assign" data-from="vehicle" data-to="vehicle_assignment">
+      <polyline points="2630.0,1051.0 2630.0,1216.0 2230.0,1216.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2637.0" y1="1058.0" x2="2623.0" y2="1058.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2637.0" y1="1067.0" x2="2623.0" y2="1067.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="1216.0" x2="2230.0" y2="1209.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="1216.0" x2="2230.0" y2="1216.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2243.0" y1="1216.0" x2="2230.0" y2="1223.0" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="2250.0" cy="1216.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2562.0" y="1115.0" width="136.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2630.0" y="1128.5" text-anchor="middle" class="rel-lbl">driven by [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_vehicle_compat" data-from="vehicle" data-to="vehicle_battery_compatibility">
+      <polyline points="2460.0,957.0 2230.0,933.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="2452.3" y1="963.2" x2="2453.8" y2="949.3" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2443.4" y1="962.3" x2="2444.8" y2="948.4" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2242.9" y1="934.3" x2="2230.7" y2="926.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2242.9" y1="934.3" x2="2230.0" y2="933.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2242.9" y1="934.3" x2="2229.3" y2="940.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="2246.6" y1="927.7" x2="2245.2" y2="941.6" stroke="#475569" stroke-width="1.8"/>
+      <rect x="2259.0" y="933.0" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="2345.0" y="946.5" text-anchor="middle" class="rel-lbl">compatible with [1 : 1..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_model_compat" data-from="battery_model" data-to="vehicle_battery_compatibility">
+      <polyline points="1635.0,897.0 1860.0,957.0" fill="none" stroke="#475569" stroke-width="2"  stroke-linejoin="round"/>
+    <line x1="1643.6" y1="892.0" x2="1640.0" y2="905.6" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1652.3" y1="894.4" x2="1648.7" y2="907.9" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1847.4" y1="953.7" x2="1858.2" y2="963.8" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1847.4" y1="953.7" x2="1860.0" y2="957.0" stroke="#475569" stroke-width="1.8"/>
+    <line x1="1847.4" y1="953.7" x2="1861.8" y2="950.2" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="1840.7" cy="951.8" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+      <rect x="1670.5" y="875.0" width="154.0" height="20" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+      <text x="1747.5" y="888.5" text-anchor="middle" class="rel-lbl">fits vehicle [1 : 0..N]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_vehicle_rickshaw" data-from="vehicle" data-to="e_rickshaw">
+      <polyline points="2800.0,989.0 2910.0,989.0 2910.0,848.0 3020.0,848.0" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round"/>
+    <line x1="2807.0" y1="982.0" x2="2807.0" y2="996.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="2816.0" y1="982.0" x2="2816.0" y2="996.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="3013.0" y1="855.0" x2="3013.0" y2="841.0" stroke="#be185d" stroke-width="1.8"/>
+    <circle cx="3000.0" cy="848.0" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+      <rect x="2824.0" y="820.0" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+      <text x="2910.0" y="833.5" text-anchor="middle" class="rel-lbl">is-a (d, total) [1 : 0..1]</text>
+    </g>
+    <g class="erd-rel" data-rel-id="rel_vehicle_motorbike" data-from="vehicle" data-to="e_motorbike">
+      <polyline points="2800.0,1015.0 2910.0,1015.0 2910.0,1053.0 3020.0,1053.0" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round"/>
+    <line x1="2807.0" y1="1008.0" x2="2807.0" y2="1022.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="2816.0" y1="1008.0" x2="2816.0" y2="1022.0" stroke="#be185d" stroke-width="1.8"/>
+    <line x1="3013.0" y1="1060.0" x2="3013.0" y2="1046.0" stroke="#be185d" stroke-width="1.8"/>
+    <circle cx="3000.0" cy="1053.0" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+      <rect x="2824.0" y="1075.0" width="172.0" height="20" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+      <text x="2910.0" y="1088.5" text-anchor="middle" class="rel-lbl">is-a (d, total) [1 : 0..1]</text>
+    </g>
+  </g>
+  <g id="tables-layer">
+    <g class="erd-table" data-table-id="station" data-cluster="infra" filter="url(#shadow)">
+      <rect x="180.0" y="140.0" width="330.0" height="368.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="180.0" y="140.0" width="330.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="345.0" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">STATION</text>
+      <rect x="180.8" y="176.0" width="328.4" height="25.5" fill="#fafdfb"/>
+      <text x="190.0" y="192.8" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="286.0" y="192.8" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">station_id</text>
+      <text x="482.0" y="192.8" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="180.8" y="201.5" width="328.4" height="25.5" fill="#ffffff"/>
+      <line x1="180.0" y1="201.5" x2="510.0" y2="201.5" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="218.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(100)</text>
+      <text x="286.0" y="218.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">name</text>
+      <rect x="180.8" y="227.1" width="328.4" height="25.5" fill="#fafdfb"/>
+      <line x1="180.0" y1="227.1" x2="510.0" y2="227.1" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="243.8" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(120)</text>
+      <text x="286.0" y="243.8" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">road</text>
+      <rect x="180.8" y="252.6" width="328.4" height="25.5" fill="#ffffff"/>
+      <line x1="180.0" y1="252.6" x2="510.0" y2="252.6" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="269.4" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(80)</text>
+      <text x="286.0" y="269.4" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">area</text>
+      <rect x="180.8" y="278.2" width="328.4" height="25.5" fill="#fafdfb"/>
+      <line x1="180.0" y1="278.2" x2="510.0" y2="278.2" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="294.9" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(60)</text>
+      <text x="286.0" y="294.9" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">city</text>
+      <rect x="180.8" y="303.7" width="328.4" height="25.5" fill="#ffffff"/>
+      <line x1="180.0" y1="303.7" x2="510.0" y2="303.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="320.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(9,6)</text>
+      <text x="286.0" y="320.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">latitude</text>
+      <rect x="180.8" y="329.2" width="328.4" height="25.5" fill="#fafdfb"/>
+      <line x1="180.0" y1="329.2" x2="510.0" y2="329.2" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="346.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(9,6)</text>
+      <text x="286.0" y="346.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">longitude</text>
+      <rect x="180.8" y="354.8" width="328.4" height="25.5" fill="#ffffff"/>
+      <line x1="180.0" y1="354.8" x2="510.0" y2="354.8" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="371.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIME</text>
+      <text x="286.0" y="371.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">opening_time</text>
+      <rect x="180.8" y="380.3" width="328.4" height="25.5" fill="#fafdfb"/>
+      <line x1="180.0" y1="380.3" x2="510.0" y2="380.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="397.1" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIME</text>
+      <text x="286.0" y="397.1" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">closing_time</text>
+      <rect x="180.8" y="405.8" width="328.4" height="25.5" fill="#ffffff"/>
+      <line x1="180.0" y1="405.8" x2="510.0" y2="405.8" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="422.6" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="286.0" y="422.6" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">opening_date</text>
+      <rect x="180.8" y="431.4" width="328.4" height="25.5" fill="#fafdfb"/>
+      <line x1="180.0" y1="431.4" x2="510.0" y2="431.4" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="448.2" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="286.0" y="448.2" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">manager_emp_id</text>
+      <text x="482.0" y="448.2" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="180.8" y="456.9" width="328.4" height="25.5" fill="#ffffff"/>
+      <line x1="180.0" y1="456.9" x2="510.0" y2="456.9" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="473.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="286.0" y="473.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <rect x="180.8" y="482.5" width="328.4" height="25.5" fill="#fafdfb"/>
+      <line x1="180.0" y1="482.5" x2="510.0" y2="482.5" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="499.2" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="286.0" y="499.2" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">updated_at</text>
+      <line x1="278.0" y1="176.0" x2="278.0" y2="508.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="454.0" y1="176.0" x2="454.0" y2="508.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="180.0" y="140.0" width="330.0" height="368.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="station_phone" data-cluster="infra" filter="url(#shadow)">
+      <rect x="180.0" y="545.0" width="330.0" height="104.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="180.0" y="545.0" width="330.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="345.0" y="568.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">STATION_PHONE</text>
+      <rect x="180.8" y="581.0" width="328.4" height="34.0" fill="#fafdfb"/>
+      <text x="190.0" y="602.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="286.0" y="602.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">station_id</text>
+      <text x="482.0" y="602.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="180.8" y="615.0" width="328.4" height="34.0" fill="#ffffff"/>
+      <line x1="180.0" y1="615.0" x2="510.0" y2="615.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="636.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="286.0" y="636.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">phone_no</text>
+      <text x="482.0" y="636.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <line x1="278.0" y1="581.0" x2="278.0" y2="649.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="454.0" y1="581.0" x2="454.0" y2="649.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="180.0" y="545.0" width="330.0" height="104.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="cabinet" data-cluster="infra" filter="url(#shadow)">
+      <rect x="726.0" y="136.0" width="328.0" height="184.0" rx="4" fill="none" stroke="#86efac" stroke-width="1.8"/>
+      <rect x="730.0" y="140.0" width="320.0" height="176.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="730.0" y="140.0" width="320.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="890.0" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">CABINET</text>
+      <rect x="730.8" y="176.0" width="318.4" height="28.0" fill="#fafdfb"/>
+      <text x="740.0" y="194.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="836.0" y="194.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">station_id</text>
+      <text x="1022.0" y="194.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="730.8" y="204.0" width="318.4" height="28.0" fill="#ffffff"/>
+      <line x1="730.0" y1="204.0" x2="1050.0" y2="204.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="222.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="836.0" y="222.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">cabinet_no</text>
+      <text x="1022.0" y="222.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="730.8" y="232.0" width="318.4" height="28.0" fill="#fafdfb"/>
+      <line x1="730.0" y1="232.0" x2="1050.0" y2="232.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="250.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="836.0" y="250.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">install_date</text>
+      <rect x="730.8" y="260.0" width="318.4" height="28.0" fill="#ffffff"/>
+      <line x1="730.0" y1="260.0" x2="1050.0" y2="260.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="278.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="836.0" y="278.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">slot_capacity</text>
+      <rect x="730.8" y="288.0" width="318.4" height="28.0" fill="#fafdfb"/>
+      <line x1="730.0" y1="288.0" x2="1050.0" y2="288.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="306.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="836.0" y="306.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <line x1="828.0" y1="176.0" x2="828.0" y2="316.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="994.0" y1="176.0" x2="994.0" y2="316.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="730.0" y="140.0" width="320.0" height="176.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="slot" data-cluster="infra" filter="url(#shadow)">
+      <rect x="726.0" y="381.0" width="328.0" height="136.0" rx="4" fill="none" stroke="#86efac" stroke-width="1.8"/>
+      <rect x="730.0" y="385.0" width="320.0" height="128.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="730.0" y="385.0" width="320.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="890.0" y="408.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">SLOT</text>
+      <rect x="730.8" y="421.0" width="318.4" height="30.7" fill="#fafdfb"/>
+      <text x="740.0" y="440.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="836.0" y="440.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">station_id</text>
+      <text x="1022.0" y="440.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="730.8" y="451.7" width="318.4" height="30.7" fill="#ffffff"/>
+      <line x1="730.0" y1="451.7" x2="1050.0" y2="451.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="471.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="836.0" y="471.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">cabinet_no</text>
+      <text x="1022.0" y="471.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="730.8" y="482.3" width="318.4" height="30.7" fill="#fafdfb"/>
+      <line x1="730.0" y1="482.3" x2="1050.0" y2="482.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="501.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="836.0" y="501.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">slot_no</text>
+      <text x="1022.0" y="501.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <line x1="828.0" y1="421.0" x2="828.0" y2="513.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="994.0" y1="421.0" x2="994.0" y2="513.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="730.0" y="385.0" width="320.0" height="128.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="station_operator" data-cluster="staff" filter="url(#shadow)">
+      <rect x="180.0" y="710.0" width="330.0" height="152.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="180.0" y="710.0" width="330.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="345.0" y="733.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">STATION_OPERATOR</text>
+      <rect x="180.8" y="746.0" width="328.4" height="29.0" fill="#fafdfb"/>
+      <text x="190.0" y="764.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="286.0" y="764.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">emp_id</text>
+      <text x="482.0" y="764.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="180.8" y="775.0" width="328.4" height="29.0" fill="#ffffff"/>
+      <line x1="180.0" y1="775.0" x2="510.0" y2="775.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="793.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="286.0" y="793.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">employee_type</text>
+      <text x="482.0" y="793.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="180.8" y="804.0" width="328.4" height="29.0" fill="#fafdfb"/>
+      <line x1="180.0" y1="804.0" x2="510.0" y2="804.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="822.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(10)</text>
+      <text x="286.0" y="822.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">shift</text>
+      <rect x="180.8" y="833.0" width="328.4" height="29.0" fill="#ffffff"/>
+      <line x1="180.0" y1="833.0" x2="510.0" y2="833.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="851.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="286.0" y="851.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">station_id</text>
+      <text x="482.0" y="851.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <line x1="278.0" y1="746.0" x2="278.0" y2="862.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="454.0" y1="746.0" x2="454.0" y2="862.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="180.0" y="710.0" width="330.0" height="152.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="employee" data-cluster="staff" filter="url(#shadow)">
+      <rect x="180.0" y="935.0" width="330.0" height="200.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="180.0" y="935.0" width="330.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="345.0" y="958.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">EMPLOYEE</text>
+      <rect x="180.8" y="971.0" width="328.4" height="27.3" fill="#fafdfb"/>
+      <text x="190.0" y="988.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="286.0" y="988.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">emp_id</text>
+      <text x="482.0" y="988.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="180.8" y="998.3" width="328.4" height="27.3" fill="#ffffff"/>
+      <line x1="180.0" y1="998.3" x2="510.0" y2="998.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1016.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(100)</text>
+      <text x="286.0" y="1016.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">full_name</text>
+      <rect x="180.8" y="1025.7" width="328.4" height="27.3" fill="#fafdfb"/>
+      <line x1="180.0" y1="1025.7" x2="510.0" y2="1025.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1043.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="286.0" y="1043.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">phone</text>
+      <text x="482.0" y="1043.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <rect x="180.8" y="1053.0" width="328.4" height="27.3" fill="#ffffff"/>
+      <line x1="180.0" y1="1053.0" x2="510.0" y2="1053.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1070.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="286.0" y="1070.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">hire_date</text>
+      <rect x="180.8" y="1080.3" width="328.4" height="27.3" fill="#fafdfb"/>
+      <line x1="180.0" y1="1080.3" x2="510.0" y2="1080.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1098.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="286.0" y="1098.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">employee_type</text>
+      <text x="482.0" y="1098.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <rect x="180.8" y="1107.7" width="328.4" height="27.3" fill="#ffffff"/>
+      <line x1="180.0" y1="1107.7" x2="510.0" y2="1107.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1125.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="286.0" y="1125.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <line x1="278.0" y1="971.0" x2="278.0" y2="1135.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="454.0" y1="971.0" x2="454.0" y2="1135.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="180.0" y="935.0" width="330.0" height="200.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="technician" data-cluster="staff" filter="url(#shadow)">
+      <rect x="180.0" y="1220.0" width="330.0" height="128.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="180.0" y="1220.0" width="330.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="345.0" y="1243.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">TECHNICIAN</text>
+      <rect x="180.8" y="1256.0" width="328.4" height="30.7" fill="#fafdfb"/>
+      <text x="190.0" y="1275.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="286.0" y="1275.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">emp_id</text>
+      <text x="482.0" y="1275.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="180.8" y="1286.7" width="328.4" height="30.7" fill="#ffffff"/>
+      <line x1="180.0" y1="1286.7" x2="510.0" y2="1286.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1306.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="286.0" y="1306.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">employee_type</text>
+      <text x="482.0" y="1306.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="180.8" y="1317.3" width="328.4" height="30.7" fill="#fafdfb"/>
+      <line x1="180.0" y1="1317.3" x2="510.0" y2="1317.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="190.0" y="1336.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="286.0" y="1336.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">cert_level</text>
+      <line x1="278.0" y1="1256.0" x2="278.0" y2="1348.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="454.0" y1="1256.0" x2="454.0" y2="1348.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="180.0" y="1220.0" width="330.0" height="128.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="tech_certification" data-cluster="staff" filter="url(#shadow)">
+      <rect x="730.0" y="1190.0" width="320.0" height="128.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="730.0" y="1190.0" width="320.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="890.0" y="1213.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">TECH_CERTIFICATION</text>
+      <rect x="730.8" y="1226.0" width="318.4" height="30.7" fill="#fafdfb"/>
+      <text x="740.0" y="1245.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="836.0" y="1245.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">emp_id</text>
+      <text x="1022.0" y="1245.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="730.8" y="1256.7" width="318.4" height="30.7" fill="#ffffff"/>
+      <line x1="730.0" y1="1256.7" x2="1050.0" y2="1256.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="1276.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="836.0" y="1276.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">model_code</text>
+      <text x="1022.0" y="1276.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="730.8" y="1287.3" width="318.4" height="30.7" fill="#fafdfb"/>
+      <line x1="730.0" y1="1287.3" x2="1050.0" y2="1287.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="1306.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="836.0" y="1306.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">certified_date</text>
+      <line x1="828.0" y1="1226.0" x2="828.0" y2="1318.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="994.0" y1="1226.0" x2="994.0" y2="1318.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="730.0" y="1190.0" width="320.0" height="128.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="maintenance_ticket" data-cluster="staff" filter="url(#shadow)">
+      <rect x="730.0" y="775.0" width="330.0" height="272.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="730.0" y="775.0" width="330.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="895.0" y="798.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">MAINTENANCE_TICKET</text>
+      <rect x="730.8" y="811.0" width="328.4" height="26.2" fill="#fafdfb"/>
+      <text x="740.0" y="828.1" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="836.0" y="828.1" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">ticket_no</text>
+      <text x="1032.0" y="828.1" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="730.8" y="837.2" width="328.4" height="26.2" fill="#ffffff"/>
+      <line x1="730.0" y1="837.2" x2="1060.0" y2="837.2" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="854.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="836.0" y="854.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">battery_serial</text>
+      <text x="1032.0" y="854.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="730.8" y="863.4" width="328.4" height="26.2" fill="#fafdfb"/>
+      <line x1="730.0" y1="863.4" x2="1060.0" y2="863.4" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="880.6" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="836.0" y="880.6" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">model_code</text>
+      <text x="1032.0" y="880.6" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="730.8" y="889.7" width="328.4" height="26.2" fill="#ffffff"/>
+      <line x1="730.0" y1="889.7" x2="1060.0" y2="889.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="906.8" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="836.0" y="906.8" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">tech_emp_id</text>
+      <text x="1032.0" y="906.8" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="730.8" y="915.9" width="328.4" height="26.2" fill="#fafdfb"/>
+      <line x1="730.0" y1="915.9" x2="1060.0" y2="915.9" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="933.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="836.0" y="933.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">opened_date</text>
+      <rect x="730.8" y="942.1" width="328.4" height="26.2" fill="#ffffff"/>
+      <line x1="730.0" y1="942.1" x2="1060.0" y2="942.1" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="959.2" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="836.0" y="959.2" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">closed_date</text>
+      <rect x="730.8" y="968.3" width="328.4" height="26.2" fill="#fafdfb"/>
+      <line x1="730.0" y1="968.3" x2="1060.0" y2="968.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="985.4" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TEXT</text>
+      <text x="836.0" y="985.4" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">fault_description</text>
+      <rect x="730.8" y="994.6" width="328.4" height="26.2" fill="#ffffff"/>
+      <line x1="730.0" y1="994.6" x2="1060.0" y2="994.6" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="1011.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(10,2)</text>
+      <text x="836.0" y="1011.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">repair_cost</text>
+      <rect x="730.8" y="1020.8" width="328.4" height="26.2" fill="#fafdfb"/>
+      <line x1="730.0" y1="1020.8" x2="1060.0" y2="1020.8" stroke="#d1fae5" stroke-width="1"/>
+      <text x="740.0" y="1037.9" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="836.0" y="1037.9" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <line x1="828.0" y1="811.0" x2="828.0" y2="1047.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="1004.0" y1="811.0" x2="1004.0" y2="1047.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="730.0" y="775.0" width="330.0" height="272.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="battery" data-cluster="battery" filter="url(#shadow)">
+      <rect x="1270.0" y="355.0" width="365.0" height="320.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1270.0" y="355.0" width="365.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="1452.5" y="378.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">BATTERY</text>
+      <rect x="1270.8" y="391.0" width="363.4" height="25.8" fill="#fafdfb"/>
+      <text x="1280.0" y="407.9" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1376.0" y="407.9" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">serial_no</text>
+      <text x="1607.0" y="407.9" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="1270.8" y="416.8" width="363.4" height="25.8" fill="#ffffff"/>
+      <line x1="1270.0" y1="416.8" x2="1635.0" y2="416.8" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="433.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1376.0" y="433.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">model_code</text>
+      <text x="1607.0" y="433.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1270.8" y="442.6" width="363.4" height="25.8" fill="#fafdfb"/>
+      <line x1="1270.0" y1="442.6" x2="1635.0" y2="442.6" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="459.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="1376.0" y="459.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">manufacture_date</text>
+      <rect x="1270.8" y="468.5" width="363.4" height="25.8" fill="#ffffff"/>
+      <line x1="1270.0" y1="468.5" x2="1635.0" y2="468.5" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="485.4" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(5,2)</text>
+      <text x="1376.0" y="485.4" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">soh_pct</text>
+      <rect x="1270.8" y="494.3" width="363.4" height="25.8" fill="#fafdfb"/>
+      <line x1="1270.0" y1="494.3" x2="1635.0" y2="494.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="511.2" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(15)</text>
+      <text x="1376.0" y="511.2" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">status</text>
+      <rect x="1270.8" y="520.1" width="363.4" height="25.8" fill="#ffffff"/>
+      <line x1="1270.0" y1="520.1" x2="1635.0" y2="520.1" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="537.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="1376.0" y="537.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">cur_station_id</text>
+      <text x="1607.0" y="537.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1270.8" y="545.9" width="363.4" height="25.8" fill="#fafdfb"/>
+      <line x1="1270.0" y1="545.9" x2="1635.0" y2="545.9" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="562.8" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="1376.0" y="562.8" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">cur_cabinet_no</text>
+      <text x="1607.0" y="562.8" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1270.8" y="571.7" width="363.4" height="25.8" fill="#ffffff"/>
+      <line x1="1270.0" y1="571.7" x2="1635.0" y2="571.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="588.6" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="1376.0" y="588.6" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">cur_slot_no</text>
+      <text x="1607.0" y="588.6" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1270.8" y="597.5" width="363.4" height="25.8" fill="#fafdfb"/>
+      <line x1="1270.0" y1="597.5" x2="1635.0" y2="597.5" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="614.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="1376.0" y="614.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">bms_firmware</text>
+      <rect x="1270.8" y="623.4" width="363.4" height="25.8" fill="#ffffff"/>
+      <line x1="1270.0" y1="623.4" x2="1635.0" y2="623.4" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="640.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="1376.0" y="640.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <rect x="1270.8" y="649.2" width="363.4" height="25.8" fill="#fafdfb"/>
+      <line x1="1270.0" y1="649.2" x2="1635.0" y2="649.2" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="666.1" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="1376.0" y="666.1" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">updated_at</text>
+      <line x1="1368.0" y1="391.0" x2="1368.0" y2="675.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="1579.0" y1="391.0" x2="1579.0" y2="675.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1270.0" y="355.0" width="365.0" height="320.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="battery_model" data-cluster="battery" filter="url(#shadow)">
+      <rect x="1270.0" y="815.0" width="365.0" height="200.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1270.0" y="815.0" width="365.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="1452.5" y="838.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">BATTERY_MODEL</text>
+      <rect x="1270.8" y="851.0" width="363.4" height="27.3" fill="#fafdfb"/>
+      <text x="1280.0" y="868.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1376.0" y="868.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">model_code</text>
+      <text x="1607.0" y="868.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="1270.8" y="878.3" width="363.4" height="27.3" fill="#ffffff"/>
+      <line x1="1270.0" y1="878.3" x2="1635.0" y2="878.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="896.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(80)</text>
+      <text x="1376.0" y="896.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">manufacturer</text>
+      <rect x="1270.8" y="905.7" width="363.4" height="27.3" fill="#fafdfb"/>
+      <line x1="1270.0" y1="905.7" x2="1635.0" y2="905.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="923.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(10)</text>
+      <text x="1376.0" y="923.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">chemistry</text>
+      <rect x="1270.8" y="933.0" width="363.4" height="27.3" fill="#ffffff"/>
+      <line x1="1270.0" y1="933.0" x2="1635.0" y2="933.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="950.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(5,2)</text>
+      <text x="1376.0" y="950.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">nominal_voltage</text>
+      <rect x="1270.8" y="960.3" width="363.4" height="27.3" fill="#fafdfb"/>
+      <line x1="1270.0" y1="960.3" x2="1635.0" y2="960.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="978.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(5,2)</text>
+      <text x="1376.0" y="978.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">rated_capacity_kwh</text>
+      <rect x="1270.8" y="987.7" width="363.4" height="27.3" fill="#ffffff"/>
+      <line x1="1270.0" y1="987.7" x2="1635.0" y2="987.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="1005.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="1376.0" y="1005.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <line x1="1368.0" y1="851.0" x2="1368.0" y2="1015.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="1579.0" y1="851.0" x2="1579.0" y2="1015.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1270.0" y="815.0" width="365.0" height="200.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="telemetry_reading" data-cluster="battery" filter="url(#shadow)">
+      <rect x="1266.0" y="1146.0" width="373.0" height="184.0" rx="4" fill="none" stroke="#86efac" stroke-width="1.8"/>
+      <rect x="1270.0" y="1150.0" width="365.0" height="176.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1270.0" y="1150.0" width="365.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="1452.5" y="1173.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">TELEMETRY_READING</text>
+      <rect x="1270.8" y="1186.0" width="363.4" height="28.0" fill="#fafdfb"/>
+      <text x="1280.0" y="1204.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1376.0" y="1204.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">battery_serial</text>
+      <text x="1607.0" y="1204.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="1270.8" y="1214.0" width="363.4" height="28.0" fill="#ffffff"/>
+      <line x1="1270.0" y1="1214.0" x2="1635.0" y2="1214.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="1232.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="1376.0" y="1232.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">reading_time</text>
+      <text x="1607.0" y="1232.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="1270.8" y="1242.0" width="363.4" height="28.0" fill="#fafdfb"/>
+      <line x1="1270.0" y1="1242.0" x2="1635.0" y2="1242.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="1260.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(6,2)</text>
+      <text x="1376.0" y="1260.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">voltage</text>
+      <rect x="1270.8" y="1270.0" width="363.4" height="28.0" fill="#ffffff"/>
+      <line x1="1270.0" y1="1270.0" x2="1635.0" y2="1270.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="1288.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(5,2)</text>
+      <text x="1376.0" y="1288.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">temp_c</text>
+      <rect x="1270.8" y="1298.0" width="363.4" height="28.0" fill="#fafdfb"/>
+      <line x1="1270.0" y1="1298.0" x2="1635.0" y2="1298.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1280.0" y="1316.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(5,2)</text>
+      <text x="1376.0" y="1316.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">soc_pct</text>
+      <line x1="1368.0" y1="1186.0" x2="1368.0" y2="1326.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="1579.0" y1="1186.0" x2="1579.0" y2="1326.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1270.0" y="1150.0" width="365.0" height="176.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="swap" data-cluster="ops" filter="url(#shadow)">
+      <rect x="1860.0" y="140.0" width="370.0" height="296.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1860.0" y="140.0" width="370.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2045.0" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">SWAP</text>
+      <rect x="1860.8" y="176.0" width="368.4" height="26.0" fill="#fafdfb"/>
+      <text x="1870.0" y="193.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BIGINT</text>
+      <text x="1966.0" y="193.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">swap_id</text>
+      <text x="2202.0" y="193.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="1860.8" y="202.0" width="368.4" height="26.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="202.0" x2="2230.0" y2="202.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="219.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="1966.0" y="219.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">swap_time</text>
+      <rect x="1860.8" y="228.0" width="368.4" height="26.0" fill="#fafdfb"/>
+      <line x1="1860.0" y1="228.0" x2="2230.0" y2="228.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="245.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="1966.0" y="245.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">station_id</text>
+      <text x="2202.0" y="245.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="1860.8" y="254.0" width="368.4" height="26.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="254.0" x2="2230.0" y2="254.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="271.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="1966.0" y="271.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">driver_id</text>
+      <text x="2202.0" y="271.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="1860.8" y="280.0" width="368.4" height="26.0" fill="#fafdfb"/>
+      <line x1="1860.0" y1="280.0" x2="2230.0" y2="280.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="297.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(25)</text>
+      <text x="1966.0" y="297.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">registration_no</text>
+      <text x="2202.0" y="297.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="1860.8" y="306.0" width="368.4" height="26.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="306.0" x2="2230.0" y2="306.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="323.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1966.0" y="323.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">returned_battery_serial</text>
+      <text x="2202.0" y="323.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="1860.8" y="332.0" width="368.4" height="26.0" fill="#fafdfb"/>
+      <line x1="1860.0" y1="332.0" x2="2230.0" y2="332.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="349.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(5,2)</text>
+      <text x="1966.0" y="349.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">returned_charge_pct</text>
+      <rect x="1860.8" y="358.0" width="368.4" height="26.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="358.0" x2="2230.0" y2="358.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="375.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1966.0" y="375.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">issued_battery_serial</text>
+      <text x="2202.0" y="375.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="1860.8" y="384.0" width="368.4" height="26.0" fill="#fafdfb"/>
+      <line x1="1860.0" y1="384.0" x2="2230.0" y2="384.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="401.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="1966.0" y="401.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">issued_cabinet_no</text>
+      <text x="2202.0" y="401.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="1860.8" y="410.0" width="368.4" height="26.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="410.0" x2="2230.0" y2="410.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="427.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="1966.0" y="427.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">issued_slot_no</text>
+      <text x="2202.0" y="427.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <line x1="1958.0" y1="176.0" x2="1958.0" y2="436.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2174.0" y1="176.0" x2="2174.0" y2="436.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1860.0" y="140.0" width="370.0" height="296.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="payment" data-cluster="ops" filter="url(#shadow)">
+      <rect x="1860.0" y="510.0" width="370.0" height="224.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1860.0" y="510.0" width="370.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2045.0" y="533.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">PAYMENT</text>
+      <rect x="1860.8" y="546.0" width="368.4" height="26.9" fill="#fafdfb"/>
+      <text x="1870.0" y="563.4" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BIGINT</text>
+      <text x="1966.0" y="563.4" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">payment_id</text>
+      <text x="2202.0" y="563.4" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="1860.8" y="572.9" width="368.4" height="26.9" fill="#ffffff"/>
+      <line x1="1860.0" y1="572.9" x2="2230.0" y2="572.9" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="590.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(10,2)</text>
+      <text x="1966.0" y="590.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">amount</text>
+      <rect x="1860.8" y="599.7" width="368.4" height="26.9" fill="#fafdfb"/>
+      <line x1="1860.0" y1="599.7" x2="2230.0" y2="599.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="617.1" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="1966.0" y="617.1" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">paid_at</text>
+      <rect x="1860.8" y="626.6" width="368.4" height="26.9" fill="#ffffff"/>
+      <line x1="1860.0" y1="626.6" x2="2230.0" y2="626.6" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="644.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(10)</text>
+      <text x="1966.0" y="644.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">method</text>
+      <rect x="1860.8" y="653.4" width="368.4" height="26.9" fill="#fafdfb"/>
+      <line x1="1860.0" y1="653.4" x2="2230.0" y2="653.4" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="670.9" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(12)</text>
+      <text x="1966.0" y="670.9" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">status</text>
+      <rect x="1860.8" y="680.3" width="368.4" height="26.9" fill="#ffffff"/>
+      <line x1="1860.0" y1="680.3" x2="2230.0" y2="680.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="697.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BIGINT</text>
+      <text x="1966.0" y="697.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">swap_id</text>
+      <text x="2202.0" y="697.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1860.8" y="707.1" width="368.4" height="26.9" fill="#fafdfb"/>
+      <line x1="1860.0" y1="707.1" x2="2230.0" y2="707.1" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="724.6" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BIGINT</text>
+      <text x="1966.0" y="724.6" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">sub_id</text>
+      <text x="2202.0" y="724.6" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <line x1="1958.0" y1="546.0" x2="1958.0" y2="734.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2174.0" y1="546.0" x2="2174.0" y2="734.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1860.0" y="510.0" width="370.0" height="224.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="vehicle_battery_compatibility" data-cluster="fleet" filter="url(#shadow)">
+      <rect x="1860.0" y="875.0" width="370.0" height="104.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1860.0" y="875.0" width="370.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2045.0" y="898.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">VEHICLE_BATTERY_COMPATIBILITY</text>
+      <rect x="1860.8" y="911.0" width="368.4" height="34.0" fill="#fafdfb"/>
+      <text x="1870.0" y="932.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(25)</text>
+      <text x="1966.0" y="932.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">registration_no</text>
+      <text x="2202.0" y="932.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="1860.8" y="945.0" width="368.4" height="34.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="945.0" x2="2230.0" y2="945.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="966.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="1966.0" y="966.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">model_code</text>
+      <text x="2202.0" y="966.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <line x1="1958.0" y1="911.0" x2="1958.0" y2="979.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2174.0" y1="911.0" x2="2174.0" y2="979.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1860.0" y="875.0" width="370.0" height="104.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="vehicle_assignment" data-cluster="fleet" filter="url(#shadow)">
+      <rect x="1860.0" y="1110.0" width="370.0" height="176.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="1860.0" y="1110.0" width="370.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2045.0" y="1133.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">VEHICLE_ASSIGNMENT</text>
+      <rect x="1860.8" y="1146.0" width="368.4" height="28.0" fill="#fafdfb"/>
+      <text x="1870.0" y="1164.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BIGINT</text>
+      <text x="1966.0" y="1164.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">assignment_id</text>
+      <text x="2202.0" y="1164.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="1860.8" y="1174.0" width="368.4" height="28.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="1174.0" x2="2230.0" y2="1174.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="1192.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="1966.0" y="1192.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">driver_id</text>
+      <text x="2202.0" y="1192.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1860.8" y="1202.0" width="368.4" height="28.0" fill="#fafdfb"/>
+      <line x1="1860.0" y1="1202.0" x2="2230.0" y2="1202.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="1220.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(25)</text>
+      <text x="1966.0" y="1220.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">registration_no</text>
+      <text x="2202.0" y="1220.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK,UK</text>
+      <rect x="1860.8" y="1230.0" width="368.4" height="28.0" fill="#ffffff"/>
+      <line x1="1860.0" y1="1230.0" x2="2230.0" y2="1230.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="1248.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="1966.0" y="1248.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">start_date</text>
+      <text x="2202.0" y="1248.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <rect x="1860.8" y="1258.0" width="368.4" height="28.0" fill="#fafdfb"/>
+      <line x1="1860.0" y1="1258.0" x2="2230.0" y2="1258.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="1870.0" y="1276.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="1966.0" y="1276.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">end_date</text>
+      <line x1="1958.0" y1="1146.0" x2="1958.0" y2="1286.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2174.0" y1="1146.0" x2="2174.0" y2="1286.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="1860.0" y="1110.0" width="370.0" height="176.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="driver" data-cluster="ops" filter="url(#shadow)">
+      <rect x="2460.0" y="140.0" width="340.0" height="272.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="2460.0" y="140.0" width="340.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2630.0" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">DRIVER</text>
+      <rect x="2460.8" y="176.0" width="338.4" height="26.2" fill="#fafdfb"/>
+      <text x="2470.0" y="193.1" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="2566.0" y="193.1" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">driver_id</text>
+      <text x="2772.0" y="193.1" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="2460.8" y="202.2" width="338.4" height="26.2" fill="#ffffff"/>
+      <line x1="2460.0" y1="202.2" x2="2800.0" y2="202.2" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="219.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(50)</text>
+      <text x="2566.0" y="219.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">first_name</text>
+      <rect x="2460.8" y="228.4" width="338.4" height="26.2" fill="#fafdfb"/>
+      <line x1="2460.0" y1="228.4" x2="2800.0" y2="228.4" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="245.6" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(50)</text>
+      <text x="2566.0" y="245.6" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">last_name</text>
+      <rect x="2460.8" y="254.7" width="338.4" height="26.2" fill="#ffffff"/>
+      <line x1="2460.0" y1="254.7" x2="2800.0" y2="254.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="271.8" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="2566.0" y="271.8" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">dob</text>
+      <rect x="2460.8" y="280.9" width="338.4" height="26.2" fill="#fafdfb"/>
+      <line x1="2460.0" y1="280.9" x2="2800.0" y2="280.9" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="298.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="2566.0" y="298.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">join_date</text>
+      <rect x="2460.8" y="307.1" width="338.4" height="26.2" fill="#ffffff"/>
+      <line x1="2460.0" y1="307.1" x2="2800.0" y2="307.1" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="324.2" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="2566.0" y="324.2" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">mobile_wallet_no</text>
+      <text x="2772.0" y="324.2" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <rect x="2460.8" y="333.3" width="338.4" height="26.2" fill="#fafdfb"/>
+      <line x1="2460.0" y1="333.3" x2="2800.0" y2="333.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="350.4" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="2566.0" y="350.4" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">referred_by</text>
+      <text x="2772.0" y="350.4" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="2460.8" y="359.6" width="338.4" height="26.2" fill="#ffffff"/>
+      <line x1="2460.0" y1="359.6" x2="2800.0" y2="359.6" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="376.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="2566.0" y="376.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <rect x="2460.8" y="385.8" width="338.4" height="26.2" fill="#fafdfb"/>
+      <line x1="2460.0" y1="385.8" x2="2800.0" y2="385.8" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="402.9" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="2566.0" y="402.9" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">updated_at</text>
+      <line x1="2558.0" y1="176.0" x2="2558.0" y2="412.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2744.0" y1="176.0" x2="2744.0" y2="412.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="2460.0" y="140.0" width="340.0" height="272.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="driver_phone" data-cluster="ops" filter="url(#shadow)">
+      <rect x="3020.0" y="140.0" width="310.0" height="104.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="3020.0" y="140.0" width="310.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="3175.0" y="163.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">DRIVER_PHONE</text>
+      <rect x="3020.8" y="176.0" width="308.4" height="34.0" fill="#fafdfb"/>
+      <text x="3030.0" y="197.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="3126.0" y="197.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">driver_id</text>
+      <text x="3302.0" y="197.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="3020.8" y="210.0" width="308.4" height="34.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="210.0" x2="3330.0" y2="210.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="231.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(20)</text>
+      <text x="3126.0" y="231.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">phone_no</text>
+      <text x="3302.0" y="231.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <line x1="3118.0" y1="176.0" x2="3118.0" y2="244.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="3274.0" y1="176.0" x2="3274.0" y2="244.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="3020.0" y="140.0" width="310.0" height="104.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="subscription" data-cluster="ops" filter="url(#shadow)">
+      <rect x="2460.0" y="485.0" width="340.0" height="200.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="2460.0" y="485.0" width="340.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2630.0" y="508.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">SUBSCRIPTION</text>
+      <rect x="2460.8" y="521.0" width="338.4" height="27.3" fill="#fafdfb"/>
+      <text x="2470.0" y="538.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BIGINT</text>
+      <text x="2566.0" y="538.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">sub_id</text>
+      <text x="2772.0" y="538.7" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="2460.8" y="548.3" width="338.4" height="27.3" fill="#ffffff"/>
+      <line x1="2460.0" y1="548.3" x2="2800.0" y2="548.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="566.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="2566.0" y="566.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">driver_id</text>
+      <text x="2772.0" y="566.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="2460.8" y="575.7" width="338.4" height="27.3" fill="#fafdfb"/>
+      <line x1="2460.0" y1="575.7" x2="2800.0" y2="575.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="593.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(15)</text>
+      <text x="2566.0" y="593.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">plan_code</text>
+      <text x="2772.0" y="593.3" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="2460.8" y="603.0" width="338.4" height="27.3" fill="#ffffff"/>
+      <line x1="2460.0" y1="603.0" x2="2800.0" y2="603.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="620.7" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="2566.0" y="620.7" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">start_date</text>
+      <rect x="2460.8" y="630.3" width="338.4" height="27.3" fill="#fafdfb"/>
+      <line x1="2460.0" y1="630.3" x2="2800.0" y2="630.3" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="648.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">DATE</text>
+      <text x="2566.0" y="648.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">end_date</text>
+      <rect x="2460.8" y="657.7" width="338.4" height="27.3" fill="#ffffff"/>
+      <line x1="2460.0" y1="657.7" x2="2800.0" y2="657.7" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="675.3" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="2566.0" y="675.3" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <line x1="2558.0" y1="521.0" x2="2558.0" y2="685.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2744.0" y1="521.0" x2="2744.0" y2="685.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="2460.0" y="485.0" width="340.0" height="200.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="subscription_plan" data-cluster="ops" filter="url(#shadow)">
+      <rect x="3020.0" y="485.0" width="310.0" height="176.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="3020.0" y="485.0" width="310.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="3175.0" y="508.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">SUBSCRIPTION_PLAN</text>
+      <rect x="3020.8" y="521.0" width="308.4" height="28.0" fill="#fafdfb"/>
+      <text x="3030.0" y="539.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(15)</text>
+      <text x="3126.0" y="539.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">plan_code</text>
+      <text x="3302.0" y="539.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="3020.8" y="549.0" width="308.4" height="28.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="549.0" x2="3330.0" y2="549.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="567.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(60)</text>
+      <text x="3126.0" y="567.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">plan_name</text>
+      <text x="3302.0" y="567.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <rect x="3020.8" y="577.0" width="308.4" height="28.0" fill="#fafdfb"/>
+      <line x1="3020.0" y1="577.0" x2="3330.0" y2="577.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="595.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(10,2)</text>
+      <text x="3126.0" y="595.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">monthly_fee</text>
+      <rect x="3020.8" y="605.0" width="308.4" height="28.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="605.0" x2="3330.0" y2="605.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="623.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">INTEGER</text>
+      <text x="3126.0" y="623.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">included_swaps</text>
+      <rect x="3020.8" y="633.0" width="308.4" height="28.0" fill="#fafdfb"/>
+      <line x1="3020.0" y1="633.0" x2="3330.0" y2="633.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="651.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">NUMERIC(10,2)</text>
+      <text x="3126.0" y="651.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">extra_swap_fee</text>
+      <line x1="3118.0" y1="521.0" x2="3118.0" y2="661.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="3274.0" y1="521.0" x2="3274.0" y2="661.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="3020.0" y="485.0" width="310.0" height="176.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="vehicle" data-cluster="fleet" filter="url(#shadow)">
+      <rect x="2460.0" y="875.0" width="340.0" height="176.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="2460.0" y="875.0" width="340.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="2630.0" y="898.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">VEHICLE</text>
+      <rect x="2460.8" y="911.0" width="338.4" height="28.0" fill="#fafdfb"/>
+      <text x="2470.0" y="929.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(25)</text>
+      <text x="2566.0" y="929.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">registration_no</text>
+      <text x="2772.0" y="929.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK</text>
+      <rect x="2460.8" y="939.0" width="338.4" height="28.0" fill="#ffffff"/>
+      <line x1="2460.0" y1="939.0" x2="2800.0" y2="939.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="957.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(60)</text>
+      <text x="2566.0" y="957.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">make</text>
+      <rect x="2460.8" y="967.0" width="338.4" height="28.0" fill="#fafdfb"/>
+      <line x1="2460.0" y1="967.0" x2="2800.0" y2="967.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="985.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="2566.0" y="985.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">model_year</text>
+      <rect x="2460.8" y="995.0" width="338.4" height="28.0" fill="#ffffff"/>
+      <line x1="2460.0" y1="995.0" x2="2800.0" y2="995.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="1013.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(15)</text>
+      <text x="2566.0" y="1013.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">vehicle_type</text>
+      <text x="2772.0" y="1013.0" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <rect x="2460.8" y="1023.0" width="338.4" height="28.0" fill="#fafdfb"/>
+      <line x1="2460.0" y1="1023.0" x2="2800.0" y2="1023.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="2470.0" y="1041.0" font-family="Consolas, monospace" font-size="12.5" fill="#334155">TIMESTAMPTZ</text>
+      <text x="2566.0" y="1041.0" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">created_at</text>
+      <line x1="2558.0" y1="911.0" x2="2558.0" y2="1051.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="2744.0" y1="911.0" x2="2744.0" y2="1051.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="2460.0" y="875.0" width="340.0" height="176.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="e_rickshaw" data-cluster="fleet" filter="url(#shadow)">
+      <rect x="3020.0" y="790.0" width="310.0" height="152.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="3020.0" y="790.0" width="310.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="3175.0" y="813.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">E_RICKSHAW</text>
+      <rect x="3020.8" y="826.0" width="308.4" height="29.0" fill="#fafdfb"/>
+      <text x="3030.0" y="844.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(25)</text>
+      <text x="3126.0" y="844.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">registration_no</text>
+      <text x="3302.0" y="844.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="3020.8" y="855.0" width="308.4" height="29.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="855.0" x2="3330.0" y2="855.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="873.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(15)</text>
+      <text x="3126.0" y="873.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">vehicle_type</text>
+      <text x="3302.0" y="873.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="3020.8" y="884.0" width="308.4" height="29.0" fill="#fafdfb"/>
+      <line x1="3020.0" y1="884.0" x2="3330.0" y2="884.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="902.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="3126.0" y="902.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">passenger_capacity</text>
+      <rect x="3020.8" y="913.0" width="308.4" height="29.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="913.0" x2="3330.0" y2="913.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="931.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(30)</text>
+      <text x="3126.0" y="931.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">route_permit_no</text>
+      <text x="3302.0" y="931.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">UK</text>
+      <line x1="3118.0" y1="826.0" x2="3118.0" y2="942.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="3274.0" y1="826.0" x2="3274.0" y2="942.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="3020.0" y="790.0" width="310.0" height="152.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+    <g class="erd-table" data-table-id="e_motorbike" data-cluster="fleet" filter="url(#shadow)">
+      <rect x="3020.0" y="995.0" width="310.0" height="152.0" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <rect x="3020.0" y="995.0" width="310.0" height="36.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="3175.0" y="1018.0" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">E_MOTORBIKE</text>
+      <rect x="3020.8" y="1031.0" width="308.4" height="29.0" fill="#fafdfb"/>
+      <text x="3030.0" y="1049.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(25)</text>
+      <text x="3126.0" y="1049.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="700" text-decoration="underline" fill="#0f172a">registration_no</text>
+      <text x="3302.0" y="1049.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">PK,FK</text>
+      <rect x="3020.8" y="1060.0" width="308.4" height="29.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="1060.0" x2="3330.0" y2="1060.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="1078.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">VARCHAR(15)</text>
+      <text x="3126.0" y="1078.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">vehicle_type</text>
+      <text x="3302.0" y="1078.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#475569">FK</text>
+      <rect x="3020.8" y="1089.0" width="308.4" height="29.0" fill="#fafdfb"/>
+      <line x1="3020.0" y1="1089.0" x2="3330.0" y2="1089.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="1107.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">SMALLINT</text>
+      <text x="3126.0" y="1107.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">top_speed_kmh</text>
+      <rect x="3020.8" y="1118.0" width="308.4" height="29.0" fill="#ffffff"/>
+      <line x1="3020.0" y1="1118.0" x2="3330.0" y2="1118.0" stroke="#d1fae5" stroke-width="1"/>
+      <text x="3030.0" y="1136.5" font-family="Consolas, monospace" font-size="12.5" fill="#334155">BOOLEAN</text>
+      <text x="3126.0" y="1136.5" font-family="Consolas, Cascadia Code, monospace" font-size="13.5" font-weight="500" fill="#0f172a">is_delivery</text>
+      <line x1="3118.0" y1="1031.0" x2="3118.0" y2="1147.0" stroke="#d1fae5" stroke-width="1"/>
+      <line x1="3274.0" y1="1031.0" x2="3274.0" y2="1147.0" stroke="#d1fae5" stroke-width="1"/>
+      <rect x="3020.0" y="995.0" width="310.0" height="152.0" rx="2" fill="none" stroke="#86efac" stroke-width="1.6"/>
+    </g>
+  </g>
+  <g id="legend" transform="translate(2570,1200)">
+    <rect x="0" y="0" width="760" height="195" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="16" y="24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Notation &amp; Schema Legend</text>
+    <line x1="16" y1="34" x2="744" y2="34" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="16" y="55" class="legend-txt" font-weight="700">Crow's Foot Cardinality:</text>
+    <text x="16" y="76" class="legend-txt">| |  = Mandatory One (1)      O| = Optional One (0..1)</text>
+    <text x="16" y="96" class="legend-txt">|&lt;  = Mandatory Many (1..N)   O&lt; = Optional Many (0..N)</text>
+    <text x="16" y="118" class="legend-txt" font-weight="700">Entity &amp; Line Styles:</text>
+    <text x="16" y="138" class="legend-txt">Double Border = Weak Entity (CABINET, SLOT, TELEMETRY_READING)</text>
+    <text x="16" y="158" class="legend-txt">Dashed Pink = Disjoint Total Specialization (VEHICLE, EMPLOYEE)</text>
+    <text x="16" y="178" class="legend-txt">Dashed Violet = Exclusive Arc XOR (PAYMENT -&gt; SWAP | SUBSCRIPTION)</text>
+    <text x="410" y="55" class="legend-txt" font-weight="700">Key &amp; Constraint Badges:</text>
+    <text x="410" y="76" class="legend-txt">PK = Primary Key (underlined)   FK = Foreign Key</text>
+    <text x="410" y="96" class="legend-txt">UQ = Unique / Composite UQ     NN = NOT NULL</text>
+    <text x="410" y="116" class="legend-txt">CHK = CHECK Constraint          DEF = DEFAULT Value</text>
+    <text x="410" y="142" class="legend-txt" font-weight="700">Key Integrity Rules:</text>
+    <text x="410" y="162" class="legend-txt">• SLOT filled iff BATTERY.status = 'IN_SLOT'</text>
+    <text x="410" y="180" class="legend-txt">• Ticket composite FKs enforce tech certification</text>
+  </g>
+</svg>
