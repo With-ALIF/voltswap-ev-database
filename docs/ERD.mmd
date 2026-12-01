@@ -1,5 +1,5 @@
 %% VoltSwap Dhaka — Complete Entity Relationship Diagram (Mermaid erDiagram)
-%% Matches database/schema.sql (23 Relations, 31 Relationships)
+%% Matches database/schema.sql (23 Relations, 32 Relationships)
 %% Derived attributes omitted by design: DRIVER.age, BATTERY.total_cycle_count
 
 erDiagram
@@ -7,7 +7,7 @@ erDiagram
     STATION ||--|{ CABINET : "houses (identifying)"
     CABINET ||--|{ SLOT : "contains (identifying)"
     STATION ||--|{ STATION_OPERATOR : "works at (RESTRICT)"
-    STATION ||--|| STATION_OPERATOR : "managed by (1:1 DEFERRABLE)"
+    STATION |o--|| STATION_OPERATOR : "managed by (1:1 DEFERRABLE)"
 
     EMPLOYEE ||..o| STATION_OPERATOR : "is-a (disjoint, total)"
     EMPLOYEE ||..o| TECHNICIAN : "is-a (disjoint, total)"
@@ -40,7 +40,7 @@ erDiagram
     BATTERY ||--o{ SWAP : "issued_battery (role)"
 
     SWAP |o..o| PAYMENT : "XOR settles swap"
-    SUBSCRIPTION |o..o{ PAYMENT : "XOR bills month"
+    SUBSCRIPTION |o..o{ PAYMENT : "XOR bills subscription"
 
     STATION {
         varchar station_id PK "VARCHAR(12)"
@@ -82,7 +82,7 @@ erDiagram
         varchar full_name "VARCHAR(100) NOT NULL"
         varchar phone UK "VARCHAR(20) NOT NULL"
         date hire_date "NOT NULL"
-        varchar employee_type UK "TECHNICIAN | STATION_OPERATOR"
+        varchar employee_type UK "UQ(emp_id, employee_type); TECHNICIAN | STATION_OPERATOR"
         timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
     }
 
@@ -114,9 +114,9 @@ erDiagram
         date manufacture_date "NOT NULL"
         numeric soh_pct "NUMERIC(5,2) [0,100]"
         varchar status "IN_SLOT | IN_VEHICLE | MAINTENANCE | RETIRED"
-        varchar cur_station_id FK,UK "Filled iff status = IN_SLOT"
-        smallint cur_cabinet_no FK,UK "Filled iff status = IN_SLOT"
-        smallint cur_slot_no FK,UK "Filled iff status = IN_SLOT"
+        varchar cur_station_id FK,UK "Composite slot UQ; filled iff IN_SLOT"
+        smallint cur_cabinet_no FK,UK "Composite slot UQ; filled iff IN_SLOT"
+        smallint cur_slot_no FK,UK "Composite slot UQ; filled iff IN_SLOT"
         varchar bms_firmware "VARCHAR(12) DEFAULT v1.0.0"
         timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
         timestamptz updated_at "DEFAULT CURRENT_TIMESTAMP"
@@ -139,7 +139,7 @@ erDiagram
     MAINTENANCE_TICKET {
         int ticket_no PK "IDENTITY"
         varchar battery_serial FK "-> BATTERY(serial_no, model_code)"
-        varchar model_code FK "Declarative cert enforcement"
+        varchar model_code FK "Used by both composite FKs"
         int tech_emp_id FK "-> TECH_CERTIFICATION(emp_id, model_code)"
         date opened_date "NOT NULL"
         date closed_date "NULL while open; >= opened_date"
@@ -152,7 +152,7 @@ erDiagram
         varchar registration_no PK "VARCHAR(25)"
         varchar make "VARCHAR(60) NOT NULL"
         smallint model_year "CHECK [2000,2035]"
-        varchar vehicle_type UK "E_RICKSHAW | E_MOTORBIKE"
+        varchar vehicle_type UK "UQ(registration_no, vehicle_type); E_RICKSHAW | E_MOTORBIKE"
         timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
     }
 
@@ -219,12 +219,12 @@ erDiagram
 
     SWAP {
         bigint swap_id PK "IDENTITY"
-        timestamptz swap_time "DEFAULT CURRENT_TIMESTAMP"
-        varchar station_id FK "-> STATION RESTRICT"
+        timestamptz swap_time "NOT NULL DEFAULT CURRENT_TIMESTAMP"
+        varchar station_id FK "-> STATION RESTRICT; also part of SLOT FK"
         int driver_id FK "-> DRIVER RESTRICT"
         varchar registration_no FK "-> VEHICLE RESTRICT"
         varchar returned_battery_serial FK "Role: returned_battery"
-        numeric returned_charge_pct "NUMERIC(5,2) [0,100]"
+        numeric returned_charge_pct "NUMERIC(5,2) NOT NULL [0,100]"
         varchar issued_battery_serial FK "Role: issued_battery (<> returned)"
         smallint issued_cabinet_no FK "-> SLOT(station_id, cabinet_no, slot_no)"
         smallint issued_slot_no FK "-> SLOT(station_id, cabinet_no, slot_no)"
@@ -232,10 +232,10 @@ erDiagram
 
     PAYMENT {
         bigint payment_id PK "IDENTITY"
-        numeric amount "NUMERIC(10,2) > 0"
-        timestamptz paid_at "DEFAULT CURRENT_TIMESTAMP"
-        varchar method "BKASH | NAGAD | CARD | CASH"
-        varchar status "DEFAULT PENDING | SUCCESS | FAILED"
+        numeric amount "NUMERIC(10,2) NOT NULL > 0"
+        timestamptz paid_at "NOT NULL DEFAULT CURRENT_TIMESTAMP"
+        varchar method "NOT NULL; BKASH | NAGAD | CARD | CASH"
+        varchar status "NOT NULL DEFAULT PENDING; PENDING | SUCCESS | FAILED"
         bigint swap_id FK,UK "Exclusive arc XOR sub_id"
         bigint sub_id FK "Exclusive arc XOR swap_id"
     }

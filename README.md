@@ -12,14 +12,22 @@ PostgreSQL 18 relational database & ERD for VoltSwap Dhaka — an EV battery-swa
 
 ## Project Structure
 
-```
-├── docs/
-│   ├── ERD.svg           # Exportable vector diagram
-│   └── ERD.mmd           # Mermaid ER-as-code
-├── database/
-│   ├── schema.sql        # DDL (23 tables, indexes, triggers)
-│   ├── seed.sql          # Sample data
-│   └── queries.sql       # All queries & DML examples
+```yaml 
+├── database/             # DDL, Sample Data Operational SQL
+│   ├── schema.sql        
+│   ├── seed.sql          
+│   ├── queries.sql       
+│   └── tests.sql          
+├── docs/                 # ERD Diaggram 
+│   ├── ERD.svg            
+│   └── ERD.mmd           
+├── query_docs/
+│   ├── README.md         # Query documentation (EN & BN)
+│   ├── table.md          # Table reference & SQL snippets
+│   └── testing.md        # Negative test guide
+├── overviewdocs/         # A3 Landscape ERD & overview PDFs
+├── documnet/             # Assignment specifications
+├── .gitignore
 └── README.md
 ```
 
