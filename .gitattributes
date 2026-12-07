@@ -1,0 +1,15 @@
+# Normalize line endings across Windows/macOS/Linux
+* text=auto eol=lf
+
+# Force LF for SQL, Markdown, diagrams, and config files
+*.sql text eol=lf
+*.md text eol=lf
+*.mmd text eol=lf
+*.svg text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Binary files
+*.pdf binary
+*.png binary
+*.jpg binary

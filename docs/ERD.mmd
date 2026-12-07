@@ -182,6 +182,7 @@ erDiagram
         date dob "NOT NULL (age derived)"
         date join_date "CHECK >= dob + 18 years"
         varchar mobile_wallet_no UK "VARCHAR(20) NOT NULL"
+        varchar customer_type "NOT NULL DEFAULT PERMANENT; PERMANENT | TEMPORARY"
         int referred_by FK "Recursive -> DRIVER SET NULL"
         timestamptz created_at "DEFAULT CURRENT_TIMESTAMP"
         timestamptz updated_at "DEFAULT CURRENT_TIMESTAMP"
@@ -201,11 +202,12 @@ erDiagram
     }
 
     SUBSCRIPTION_PLAN {
-        varchar plan_code PK "PAYG | BASIC | PRO | FLEET"
+        varchar plan_code PK "PAYG | BASIC | PRO | FLEET | PASS_1D | PASS_2D | PASS_3D"
         varchar plan_name UK "VARCHAR(60) NOT NULL"
         numeric monthly_fee "NUMERIC(10,2) >= 0"
         int included_swaps "NULL = unlimited"
         numeric extra_swap_fee "NUMERIC(10,2) >= 0"
+        smallint duration_days "NULL = monthly; > 0 for day passes"
     }
 
     SUBSCRIPTION {

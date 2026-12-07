@@ -286,8 +286,8 @@ CREATE TABLE vehicle_battery_compatibility (
 ## Cluster 5: Drivers, Subscriptions, Swaps & Payments
 
 ### 17. `driver` *(Strong Entity)*
-- **Purpose:** Stores driver identity, composite name (`first_name`, `last_name`), `dob`, `join_date`, unique `mobile_wallet_no`, and optional `referred_by` link.
-- **Keys & Constraints:** PK `driver_id`; `UNIQUE (mobile_wallet_no)`; `CHECK` ensures `join_date >= dob + 18 years` and prevents self-referral (`referred_by <> driver_id`). Recursive FK `referred_by` uses `ON DELETE SET NULL`. Derived `age` is omitted by design.
+- **Purpose:** Stores driver identity, composite name (`first_name`, `last_name`), `dob`, `join_date`, unique `mobile_wallet_no`, `customer_type` (`PERMANENT` or `TEMPORARY`), and optional `referred_by` link.
+- **Keys & Constraints:** PK `driver_id`; `UNIQUE (mobile_wallet_no)`; `CHECK` ensures `customer_type IN ('PERMANENT', 'TEMPORARY')` (default `'PERMANENT'`), `join_date >= dob + 18 years`, and prevents self-referral (`referred_by <> driver_id`). Recursive FK `referred_by` uses `ON DELETE SET NULL`. Derived `age` is omitted by design.
 
 ```sql
 CREATE TABLE driver (
@@ -297,8 +297,10 @@ CREATE TABLE driver (
     dob                 DATE            NOT NULL,
     join_date           DATE            NOT NULL,
     mobile_wallet_no    VARCHAR(20)     NOT NULL,
+    customer_type       VARCHAR(15)     NOT NULL DEFAULT 'PERMANENT',
     referred_by         INTEGER,
     CONSTRAINT uq_driver_wallet UNIQUE (mobile_wallet_no),
+    CONSTRAINT chk_driver_customer_type CHECK (customer_type IN ('PERMANENT', 'TEMPORARY')),
     FOREIGN KEY (referred_by) REFERENCES driver (driver_id) ON DELETE SET NULL
 );
 ```
@@ -333,8 +335,8 @@ CREATE TABLE vehicle_assignment (
 ```
 
 ### 20. `subscription_plan` *(Strong Entity)*
-- **Purpose:** Catalog of billing tiers (`PAYG`, `BASIC`, `PRO`, `FLEET`) defining monthly fee, included monthly swaps (`NULL` = unlimited), and overage fee.
-- **Keys & Constraints:** PK `plan_code`; `UNIQUE (plan_name)`; non-negative `CHECK` constraints on fees and swap counts.
+- **Purpose:** Catalog of billing tiers (`PAYG`, `BASIC`, `PRO`, `FLEET`, plus short-term passes `PASS_1D`, `PASS_2D`, `PASS_3D`) defining monthly/pass fee, included swaps (`NULL` = unlimited), overage fee, and optional `duration_days` (`NULL` = monthly, `1`/`2`/`3` for short-term passes).
+- **Keys & Constraints:** PK `plan_code`; `UNIQUE (plan_name)`; non-negative `CHECK` constraints on fees and swap counts; `chk_plan_duration_days` enforces `duration_days IS NULL OR duration_days > 0`.
 
 ```sql
 CREATE TABLE subscription_plan (
@@ -343,7 +345,9 @@ CREATE TABLE subscription_plan (
     monthly_fee     NUMERIC(10,2)   NOT NULL,
     included_swaps  INTEGER,
     extra_swap_fee  NUMERIC(10,2)   NOT NULL DEFAULT 0,
-    CONSTRAINT uq_plan_name UNIQUE (plan_name)
+    duration_days   SMALLINT,
+    CONSTRAINT uq_plan_name UNIQUE (plan_name),
+    CONSTRAINT chk_plan_duration_days CHECK (duration_days IS NULL OR duration_days > 0)
 );
 ```
 

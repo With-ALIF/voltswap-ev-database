@@ -299,10 +299,12 @@ CREATE TABLE driver (
     dob                 DATE            NOT NULL,
     join_date           DATE            NOT NULL,
     mobile_wallet_no    VARCHAR(20)     NOT NULL,
+    customer_type       VARCHAR(15)     NOT NULL DEFAULT 'PERMANENT',
     referred_by         INTEGER,
     created_at          TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at          TIMESTAMPTZ     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_driver_wallet UNIQUE (mobile_wallet_no),
+    CONSTRAINT chk_driver_customer_type CHECK (customer_type IN ('PERMANENT', 'TEMPORARY')),
     CONSTRAINT chk_driver_no_self_ref CHECK (referred_by IS NULL OR referred_by <> driver_id),
     CONSTRAINT fk_driver_referrer
         FOREIGN KEY (referred_by) REFERENCES driver (driver_id)
@@ -339,10 +341,12 @@ CREATE TABLE subscription_plan (
     monthly_fee     NUMERIC(10,2)   NOT NULL,
     included_swaps  INTEGER,
     extra_swap_fee  NUMERIC(10,2)   NOT NULL DEFAULT 0,
-    CONSTRAINT uq_plan_name         UNIQUE (plan_name),
-    CONSTRAINT chk_plan_monthly_fee CHECK (monthly_fee >= 0),
-    CONSTRAINT chk_plan_swaps       CHECK (included_swaps IS NULL OR included_swaps >= 0),
-    CONSTRAINT chk_plan_extra_fee   CHECK (extra_swap_fee >= 0)
+    duration_days   SMALLINT,
+    CONSTRAINT uq_plan_name           UNIQUE (plan_name),
+    CONSTRAINT chk_plan_monthly_fee   CHECK (monthly_fee >= 0),
+    CONSTRAINT chk_plan_swaps         CHECK (included_swaps IS NULL OR included_swaps >= 0),
+    CONSTRAINT chk_plan_extra_fee     CHECK (extra_swap_fee >= 0),
+    CONSTRAINT chk_plan_duration_days CHECK (duration_days IS NULL OR duration_days > 0)
 );
 
 CREATE TABLE subscription (
@@ -469,6 +473,7 @@ CREATE INDEX idx_ticket_open                ON maintenance_ticket (opened_date) 
 CREATE INDEX idx_ticket_tech_model          ON maintenance_ticket (tech_emp_id, model_code);
 CREATE INDEX idx_driver_referred_by         ON driver (referred_by);
 CREATE INDEX idx_driver_join_date           ON driver (join_date);
+CREATE INDEX idx_driver_customer_type       ON driver (customer_type);
 CREATE INDEX idx_assign_active_driver       ON vehicle_assignment (driver_id) WHERE end_date IS NULL;
 CREATE INDEX idx_assign_vehicle             ON vehicle_assignment (registration_no);
 CREATE INDEX idx_subscription_driver_dates  ON subscription (driver_id, start_date, end_date);

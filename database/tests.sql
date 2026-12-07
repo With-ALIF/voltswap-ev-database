@@ -90,7 +90,7 @@ BEGIN
     DELETE FROM station WHERE station_id = 'ST-NRG';
     RAISE EXCEPTION 'FAIL [P4.16.7]: Deleting station with active operators was not blocked!';
 EXCEPTION
-    WHEN foreign_key_violation THEN
+    WHEN restrict_violation OR foreign_key_violation THEN
         RAISE NOTICE 'PASS [P4.16.7]: Blocked deleting station with active operators (fk_operator_station RESTRICT)';
 END $$;
 

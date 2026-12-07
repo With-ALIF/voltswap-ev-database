@@ -196,9 +196,9 @@
       <text x="2352.0" y="147.0" text-anchor="middle" class="rel-lbl">has phone</text>
     </g>
     <g id="rel_driver_assign" class="erd-rel">
-      <path d="M 2140 337 L 2140 495" class="rel-line" stroke="#64748b" marker-start="url(#cf-one-start)" marker-end="url(#cf-zero_many-end)"/>
-      <rect x="2096.8" y="405.0" width="86.4" height="20" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
-      <text x="2140.0" y="419.0" text-anchor="middle" class="rel-lbl">assigned to</text>
+      <path d="M 2140 361 L 2140 495" class="rel-line" stroke="#64748b" marker-start="url(#cf-one-start)" marker-end="url(#cf-zero_many-end)"/>
+      <rect x="2096.8" y="418.0" width="86.4" height="20" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+      <text x="2140.0" y="432.0" text-anchor="middle" class="rel-lbl">assigned to</text>
     </g>
     <g id="rel_vehicle_assign" class="erd-rel">
       <path d="M 2140 845 L 2140 659" class="rel-line" stroke="#64748b" marker-start="url(#cf-one-start)" marker-end="url(#cf-zero_many-end)"/>
@@ -809,7 +809,7 @@
       <text x="1235" y="1410" text-anchor="end" class="col-type">DATE</text>
     </g>
     <g id="table-subscription_plan" class="erd-table" filter="url(#card-shadow)">
-      <rect x="925" y="1525" width="320" height="164" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <rect x="925" y="1525" width="320" height="188" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
       <path d="M 925 1531 Q 925 1525 931 1525 L 1239 1525 Q 1245 1525 1245 1531 L 1245 1563 L 925 1563 Z" fill="#4f46e5"/>
       <text x="1085.0" y="1549" text-anchor="middle" class="tbl-title">SUBSCRIPTION_PLAN</text>
       <rect x="933" y="1568" width="19" height="14" rx="3" fill="#fef08a" stroke="#eab308" stroke-width="0.8"/>
@@ -836,9 +836,13 @@
       <text x="942.5" y="1674" text-anchor="middle" class="key-badge" fill="#475569">NN</text>
       <text x="1001" y="1675" class="col-name">extra_swap_fee</text>
       <text x="1235" y="1675" text-anchor="end" class="col-type">NUMERIC(10,2)</text>
+      <rect x="926" y="1683" width="318" height="24" fill="#f8fafc"/>
+      <line x1="926" y1="1683" x2="1244" y2="1683" stroke="#e2e8f0" stroke-width="0.8"/>
+      <text x="1001" y="1699" class="col-name">duration_days</text>
+      <text x="1235" y="1699" text-anchor="end" class="col-type">SMALLINT</text>
     </g>
     <g id="table-driver" class="erd-table" filter="url(#card-shadow)">
-      <rect x="1975" y="125" width="330" height="212" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <rect x="1975" y="125" width="330" height="236" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
       <path d="M 1975 131 Q 1975 125 1981 125 L 2299 125 Q 2305 125 2305 131 L 2305 163 L 1975 163 Z" fill="#be185d"/>
       <text x="2140.0" y="149" text-anchor="middle" class="tbl-title">DRIVER</text>
       <rect x="1983" y="168" width="19" height="14" rx="3" fill="#fef08a" stroke="#eab308" stroke-width="0.8"/>
@@ -874,10 +878,16 @@
       <text x="2051" y="299" class="col-name">mobile_wallet_no</text>
       <text x="2295" y="299" text-anchor="end" class="col-type">VARCHAR(20)</text>
       <line x1="1976" y1="307" x2="2304" y2="307" stroke="#e2e8f0" stroke-width="0.8"/>
-      <rect x="1983" y="312" width="23" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.8"/>
-      <text x="1994.5" y="322" text-anchor="middle" class="key-badge" fill="#1e40af">FK1</text>
-      <text x="2051" y="323" class="col-name">referred_by</text>
-      <text x="2295" y="323" text-anchor="end" class="col-type">INTEGER</text>
+      <rect x="1983" y="312" width="19" height="14" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="1992.5" y="322" text-anchor="middle" class="key-badge" fill="#475569">NN</text>
+      <text x="2051" y="323" class="col-name">customer_type</text>
+      <text x="2295" y="323" text-anchor="end" class="col-type">VARCHAR(15)</text>
+      <rect x="1976" y="331" width="328" height="24" fill="#f8fafc"/>
+      <line x1="1976" y1="331" x2="2304" y2="331" stroke="#e2e8f0" stroke-width="0.8"/>
+      <rect x="1983" y="336" width="23" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.8"/>
+      <text x="1994.5" y="346" text-anchor="middle" class="key-badge" fill="#1e40af">FK1</text>
+      <text x="2051" y="347" class="col-name">referred_by</text>
+      <text x="2295" y="347" text-anchor="end" class="col-type">INTEGER</text>
     </g>
     <g id="table-driver_phone" class="erd-table" filter="url(#card-shadow)">
       <rect x="2400" y="125" width="310" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
